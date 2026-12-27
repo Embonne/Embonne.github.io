@@ -1,6 +1,41 @@
 {
-  "mis_a_jour": "2026-12-27T16:16:20.495647+00:00",
+  "mis_a_jour": "2026-12-27T16:24:43.452055+00:00",
   "articles": [
+    {
+      "titre": "Rétrospective 2026 : l'IA monte en puissance, mais l'année 2027 pourrait tout changer",
+      "lien": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-retrospective-2026-ia-monte-puissance-mais-annee-2027-pourrait-tout-changer-140142/#xtor%3DRSS-8",
+      "date": "2026-12-27T14:01:35+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Informatique"
+    },
+    {
+      "titre": "Ces cités que l’on croyait perdues : l’incroyable épave grecque et ses milliers d’amphores figées sous la mer depuis 2 400 ans",
+      "lien": "https://www.futura-sciences.com/sciences/actualites/archeologie-ces-cites-on-croyait-perdues-incroyable-epave-grecque-milliers-amphores-figees-sous-mer-depuis-2-400-ans-137652/#xtor%3DRSS-8",
+      "date": "2026-12-27T13:07:12+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "L’Unesco lance un inventaire génétique inédit de la biodiversité marine",
+      "lien": "https://www.sciencesetavenir.fr/nature-environnement/l-unesco-lance-un-inventaire-inedit-de-la-biodiversite-marine-grace-a-l-adn-environnemental_196953?xtor=RSS-15",
+      "date": "2026-12-27T13:00:00+00:00",
+      "source": "Sciences et Avenir",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Les carnets de Jean-Claude Heudin : comment les IA apprennent-elles à décoder nos émotions sans en éprouver ?",
+      "lien": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-carnets-jean-claude-heudin-ia-apprennent-elles-decoder-nos-emotions-eprouver-140486/#xtor%3DRSS-8",
+      "date": "2026-12-27T11:30:00+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Mathématiques"
+    },
+    {
+      "titre": "Combien de temps met une tête de Lego avalée à ressortir ? Six soignants ont fait le test sur eux-mêmes",
+      "lien": "https://www.futura-sciences.com/sante/actualites/sante-temps-met-tete-lego-avalee-ressortir-six-soignants-ont-fait-test-eux-memes-prf21-140168/#xtor%3DRSS-8",
+      "date": "2026-12-27T10:26:42+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Médecine"
+    },
     {
       "titre": "Pendant que le monde regarde l’Ukraine et l’Iran, ces trois conflits frontaliers pourraient éclater en 2027",
       "lien": "https://theconversation.com/pendant-que-le-monde-regarde-lukraine-et-liran-ces-trois-conflits-frontaliers-pourraient-eclater-en-2027-299634",
@@ -16,11 +51,46 @@
       "domaine": "Médecine"
     },
     {
+      "titre": "Sommeil : quand l'IA cherche à déceler les signes annonciateurs de maladies",
+      "lien": "https://www.sciencesetavenir.fr/sante/quand-les-ia-lisent-l-avenir-dans-notre-sommeil_196958?xtor=RSS-16",
+      "date": "2026-12-27T09:00:00+00:00",
+      "source": "Sciences et Avenir",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Maladie de Céline Dion : un traitement CAR-T unique a rendu leur mobilité à deux patients, selon la Mayo Clinic",
+      "lien": "https://www.futura-sciences.com/sante/actualites/medicaments-maladie-celine-dion-traitement-car-t-unique-rendu-leur-mobilite-deux-patients-selon-mayo-clinic-k8p9-140450/#xtor%3DRSS-8",
+      "date": "2026-12-27T09:00:00+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Cancer : prise chaque jour, la vitamine D réduirait de 12 % le risque d'en mourir, mais pas en dose mensuelle",
+      "lien": "https://www.futura-sciences.com/sante/actualites/vitamines-cancer-prise-chaque-jour-vitamine-d-reduirait-12-risque-mourir-mais-pas-dose-mensuelle-g6r7-140481/#xtor%3DRSS-8",
+      "date": "2026-12-27T08:00:00+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Fertilité féminine : peut-on ralentir l’horloge biologique ?",
+      "lien": "https://www.pourlascience.fr/sd/biologie/fertilite-feminine-peut-on-ralentir-l-horloge-biologique-29944.php",
+      "date": "2026-12-27T06:43:02+00:00",
+      "source": "Pour la Science",
+      "domaine": "Sciences"
+    },
+    {
       "titre": "APOD: 2026 December 27: Geminid Meteors over the Mangyu Waterfall",
       "lien": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
       "date": "2026-12-27T05:05:00+00:00",
       "source": "NASA",
       "domaine": "Sciences"
+    },
+    {
+      "titre": "Le mystère de « La Nuit étoilée » enfin éclairé par les astronomes ?",
+      "lien": "https://www.sciencesetavenir.fr/espace/et-si-van-gogh-avait-peint-une-aube-etoilee_196968?xtor=RSS-9",
+      "date": "2026-12-26T17:00:00+00:00",
+      "source": "Sciences et Avenir",
+      "domaine": "Physique"
     },
     {
       "titre": "Forêts du bassin du Congo : comment leur éviter le sort que les incendies ont réservé à l’Amazonie",
@@ -44,11 +114,46 @@
       "domaine": "Sciences"
     },
     {
+      "titre": "La châtaigne est-elle vraiment bonne pour la santé ?",
+      "lien": "https://www.sciencesetavenir.fr/nutrition/chataigne-les-pieges-a-eviter-avant-de-la-mettre-dans-votre-assiette_196961?xtor=RSS-28",
+      "date": "2026-12-26T13:00:00+00:00",
+      "source": "Sciences et Avenir",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "À partir de combien d’habitants les ressources de la Terre deviennent-elles insuffisantes ?",
+      "lien": "https://www.sciencesetavenir.fr/nature-environnement/a-partir-de-combien-d-habitants-les-ressources-de-la-terre-deviennent-elles-insuffisantes_196303?xtor=RSS-15",
+      "date": "2026-12-26T09:00:00+00:00",
+      "source": "Sciences et Avenir",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Que contient vraiment l’« arôme vanille » ?",
+      "lien": "https://www.pourlascience.fr/sr/science-gastronomie/que-contient-vraiment-l-arome-vanille-29913.php",
+      "date": "2026-12-26T06:42:02+00:00",
+      "source": "Pour la Science",
+      "domaine": "Chimie"
+    },
+    {
       "titre": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
       "lien": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
       "date": "2026-12-26T05:05:00+00:00",
       "source": "NASA",
       "domaine": "Sciences"
+    },
+    {
+      "titre": "Le cerveau s’éteint-il lorsqu’on ne pense à rien ?",
+      "lien": "https://www.sciencesetavenir.fr/fondamental/le-cerveau-s-eteint-il-lorsqu-on-ne-pense-a-rien_197108?xtor=RSS-10",
+      "date": "2026-12-25T13:00:00+00:00",
+      "source": "Sciences et Avenir",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Les vaisseaux sanguins du cerveau ne font pas que l’alimenter : ils influent sur le câblage des neurones",
+      "lien": "https://www.pourlascience.fr/sd/neurosciences/les-vaisseaux-sanguins-du-cerveau-ne-font-pas-que-l-alimenter-ils-influent-sur-le-cablage-des-neurones-29837.php",
+      "date": "2026-12-25T06:59:02+00:00",
+      "source": "Pour la Science",
+      "domaine": "Médecine"
     },
     {
       "titre": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
@@ -93,123 +198,18 @@
       "domaine": "Physique"
     },
     {
+      "titre": "Les 10 articles que vous avez préférés en 2026",
+      "lien": "https://www.pourlascience.fr/sr/best-of/les-10-articles-que-vous-avez-preferes-en-2026-29908.php",
+      "date": "2026-12-23T06:23:02+00:00",
+      "source": "Pour la Science",
+      "domaine": "Médecine"
+    },
+    {
       "titre": "Extended Hera mission will go to unknown asteroid",
       "lien": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
       "date": "2026-12-22T09:59:14+00:00",
       "source": "ESA",
       "domaine": "Physique"
-    },
-    {
-      "titre": "Artemis solar wing controller tested in Europe",
-      "lien": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
-      "date": "2026-12-22T08:58:32+00:00",
-      "source": "ESA",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "New brain for Galileo",
-      "lien": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/new-brain-for-galileo",
-      "date": "2026-12-21T15:12:00+00:00",
-      "source": "ESA",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Hera asteroid mission versus boulders: what next?",
-      "lien": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next",
-      "date": "2026-12-21T13:58:23+00:00",
-      "source": "ESA",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Evidence stacks up: Webb details some of first stars to form",
-      "lien": "https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form",
-      "date": "2026-12-18T13:00:00+00:00",
-      "source": "ESA",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Le CEA et Adele Hydrogen s'associent pour préparer la prochaine génération de stacks et d'électrodes destinés à l'électrolyse AEM",
-      "lien": "https://www.cea.fr/Pages/actualites/energies/partenariat-CEA-Adele-Hydrogen.aspx",
-      "date": "2026-12-17T11:00:00+00:00",
-      "source": "CEA",
-      "domaine": "Chimie"
-    },
-    {
-      "titre": "La chaire de cyberdéfense des systèmes navals renouvelée : un nouveau partenaire, un nouveau titulaire et une nouvelle feuille de route",
-      "lien": "https://www.cea.fr/Pages/actualites/defense/chaire-cyberdéfense-systèmes-navals.aspx",
-      "date": "2026-12-14T16:00:00+00:00",
-      "source": "CEA",
-      "domaine": "Informatique"
-    },
-    {
-      "titre": "Fusion nucléaire : le tokamak WEST du CEA établit un nouveau record mondial",
-      "lien": "https://www.cea.fr/Pages/actualites/energies/fusion-nucleaire-tokamak-west-etablit-nouveau-record-mondial.aspx",
-      "date": "2026-12-11T11:00:00+00:00",
-      "source": "CEA",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Un éclairage sur les Nobel 2026",
-      "lien": "https://www.cea.fr/Pages/actualites/institutionnel/eclairage-nobel-2026.aspx",
-      "date": "2026-12-10T11:00:00+00:00",
-      "source": "CEA",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Préparer le nucléaire de demain",
-      "lien": "https://www.cea.fr/Pages/actualites/energies/preparer-nucleaire-de-demain.aspx",
-      "date": "2026-12-08T11:00:00+00:00",
-      "source": "CEA",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Deux chercheurs de la DRF récompensés par l’Académie des sciences",
-      "lien": "https://www.cea.fr/Pages/actualites/institutionnel/deux-chercheurs-DRF-recompenses-Academie-des-sciences.aspx",
-      "date": "2026-11-25T08:00:00+00:00",
-      "source": "CEA",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Fanny Karatchodjoukova",
-      "lien": "https://lejournal.cnrs.fr/blog-auteurs/fanny-karatchodjoukova",
-      "date": "2023-06-12T09:24:23+00:00",
-      "source": "CNRS Le Journal",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Par le réseau de communicants du CNRS",
-      "lien": "https://lejournal.cnrs.fr/blog-auteurs/par-le-reseau-de-communicants-du-cnrs",
-      "date": "2023-06-09T10:57:48+00:00",
-      "source": "CNRS Le Journal",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Cécile Michel",
-      "lien": "https://lejournal.cnrs.fr/blog-auteurs/cecile-michel",
-      "date": "2023-04-04T14:01:43+00:00",
-      "source": "CNRS Le Journal",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Armelle Leclerc, responsable de la communication de CNRS Sciences humaines & sociales, et Natacha Collomb, anthropologue CNRS à l’Institut d’ethnologie et d’anthropologie sociale (IDEAS).",
-      "lien": "https://lejournal.cnrs.fr/blog-auteurs/armelle-leclerc-responsable-de-la-communication-de-cnrs-sciences-humaines-sociales-et",
-      "date": "2023-03-16T13:12:58+00:00",
-      "source": "CNRS Le Journal",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Ce blog collaboratif rassemble des contributions issues des 10 instituts thématiques du CNRS.",
-      "lien": "https://lejournal.cnrs.fr/blog-auteurs/ce-blog-collaboratif-rassemble-des-contributions-issues-des-10-instituts-thematiques-du",
-      "date": "2021-06-08T04:51:14+00:00",
-      "source": "CNRS Le Journal",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "La rédaction de CNRS le journal",
-      "lien": "https://lejournal.cnrs.fr/blog-auteurs/la-redaction-de-cnrs-le-journal-1",
-      "date": "2020-03-24T15:30:45+00:00",
-      "source": "CNRS Le Journal",
-      "domaine": "Sciences"
     }
   ]
 }
