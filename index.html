@@ -146,6 +146,7 @@ button.card:hover{border-color:var(--teal);transform:translateY(-2px)}
 .doc p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
 .doc .open{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;
   font-weight:600;color:var(--ink);white-space:nowrap}
+.doc a.open{text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:40px}
 .doc .open:hover{border-color:var(--teal);color:var(--teal)}
 .empty{color:var(--muted);padding:26px;text-align:center;border:1px dashed var(--line);border-radius:14px}
 .timeline{display:flex;flex-direction:column}
@@ -227,6 +228,38 @@ a.card{text-decoration:none}
 .sources li{display:flex;justify-content:space-between;gap:12px;background:var(--surface2);
   border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-weight:600;font-size:.94rem}
 .sources li span{color:var(--muted);font-weight:500;text-align:right}
+.auto-news[hidden]{display:none}
+.auto-news{margin-top:34px}
+.auto-news .updated{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--teal);margin:0 0 14px}
+.auto-list{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px 24px}
+.auto-item{padding:15px 0;border-top:1px solid var(--line);min-width:0}
+.auto-item:nth-child(-n+2){border-top:none}
+.auto-item h3{font-family:"Public Sans",sans-serif;font-size:1rem;font-weight:700;line-height:1.35}
+.auto-item h3 a{color:var(--ink);text-decoration:none}
+.auto-item h3 a:hover{color:var(--teal);text-decoration:underline}
+.auto-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;
+  font-size:.84rem;color:var(--muted)}
+.domain-badge{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;
+  background:var(--surface2);color:var(--muted)}
+.domain-badge.physique{background:#e1ecfb;color:#1d4f91}
+.domain-badge.chimie{background:#e2f3e5;color:#1e6b34}
+.domain-badge.informatique{background:#ece4fb;color:#5b3a9e}
+.domain-badge.mathematiques{background:#fdf0d5;color:#8a5a00}
+.domain-badge.medecine{background:#fde3e3;color:#a12a2e}
+.domain-badge.sciences{background:var(--teal-soft);color:var(--teal)}
+@media (prefers-color-scheme: dark){
+  .domain-badge.physique{background:#1c3556;color:#a9cbf5}
+  .domain-badge.chimie{background:#1c3d28;color:#9fe0b2}
+  .domain-badge.informatique{background:#322453;color:#cdb8f7}
+  .domain-badge.mathematiques{background:#453410;color:#f5d48a}
+  .domain-badge.medecine{background:#4a2222;color:#ffb3b5}
+}
+@media (max-width:760px){
+  .auto-list{grid-template-columns:1fr;padding:4px 20px}
+  .auto-item:nth-child(2){border-top:1px solid var(--line)}
+}
 .checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .checklist li{display:flex;gap:12px;font-size:.95rem}
 .checklist li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal-soft);
@@ -416,9 +449,78 @@ footer nav button:hover{background:rgba(255,255,255,.12);color:#fff}
 <!-- ================= ACTUALITÉ SCIENTIFIQUE ================= -->
 <section class="view" id="view-actualites">
   <div class="actu-hero">
-    <p class="dateline">Rubrique mise à jour au fil des lectures</p>
+    <p class="dateline">Suivi mis à jour le 27 décembre 2026</p>
     <h1>Actualité scientifique</h1>
-    <p>Une sélection d’articles et de brèves en physique, chimie, espace et climat — choisis pour leur lien avec les programmes du lycée, et pour le plaisir de suivre la recherche en train de se faire.</p>
+    <p>Un suivi des sites d’information scientifique — institutions, magazines et vulgarisation — en physique, chimie, espace et climat. Les sources que je consulte, et l’actualité choisie pour son lien avec les programmes du lycée.</p>
+  </div>
+
+  <div class="auto-news" id="auto-news" hidden>
+    <div class="section-head"><h2>Derniers titres des sources suivies — mise à jour automatique quotidienne</h2></div>
+    <p class="updated" id="auto-news-updated"></p>
+    <div class="auto-list" id="auto-news-list"></div>
+  </div>
+
+  <div style="margin-top:34px">
+    <div class="section-head"><h2>Sources suivies</h2></div>
+    <p class="lede">Huit sites consultés régulièrement pour repérer les articles et brèves de cette rubrique. Chaque carte ouvre le site dans un nouvel onglet.</p>
+    <div class="grid links">
+      <a class="card" href="https://lejournal.cnrs.fr" target="_blank" rel="noopener">
+        <span class="level-num">INSTITUTION · RECHERCHE</span>
+        <h3>CNRS Le Journal</h3>
+        <p>Les actualités des laboratoires du CNRS : physique, chimie, environnement et espace, racontées par les équipes de recherche.</p>
+        <p class="meta"><span>lejournal.cnrs.fr</span></p>
+        <span class="go">Ouvrir le site ↗</span>
+      </a>
+      <a class="card" href="https://www.cea.fr" target="_blank" rel="noopener">
+        <span class="level-num">INSTITUTION · ÉNERGIE</span>
+        <h3>CEA</h3>
+        <p>Commissariat à l’énergie atomique et aux énergies alternatives : énergie, matière, technologies et climat.</p>
+        <p class="meta"><span>cea.fr</span></p>
+        <span class="go">Ouvrir le site ↗</span>
+      </a>
+      <a class="card" href="https://www.esa.int/Space_in_Member_States/France" target="_blank" rel="noopener">
+        <span class="level-num">INSTITUTION · ESPACE</span>
+        <h3>ESA — France</h3>
+        <p>L’Agence spatiale européenne en français : missions, observation de la Terre, exploration et images du ciel.</p>
+        <p class="meta"><span>esa.int</span></p>
+        <span class="go">Ouvrir le site ↗</span>
+      </a>
+      <a class="card" href="https://www.nasa.gov" target="_blank" rel="noopener">
+        <span class="level-num">INSTITUTION · ESPACE</span>
+        <h3>NASA</h3>
+        <p>L’agence spatiale américaine (en anglais) : missions planétaires, astéroïdes, télescopes et sciences de la Terre.</p>
+        <p class="meta"><span>nasa.gov</span></p>
+        <span class="go">Ouvrir le site ↗</span>
+      </a>
+      <a class="card" href="https://www.pourlascience.fr" target="_blank" rel="noopener">
+        <span class="level-num">MAGAZINE · FOND</span>
+        <h3>Pour la Science</h3>
+        <p>Des articles de fond écrits par les chercheurs eux-mêmes : physique, chimie, espace et sciences de la vie.</p>
+        <p class="meta"><span>pourlascience.fr</span></p>
+        <span class="go">Ouvrir le site ↗</span>
+      </a>
+      <a class="card" href="https://www.sciencesetavenir.fr" target="_blank" rel="noopener">
+        <span class="level-num">MAGAZINE · ACTUALITÉ</span>
+        <h3>Sciences et Avenir</h3>
+        <p>L’actualité des découvertes au fil des jours : espace, physique, chimie, environnement et technologies.</p>
+        <p class="meta"><span>sciencesetavenir.fr</span></p>
+        <span class="go">Ouvrir le site ↗</span>
+      </a>
+      <a class="card" href="https://www.futura-sciences.com" target="_blank" rel="noopener">
+        <span class="level-num">VULGARISATION · ACTUALITÉ</span>
+        <h3>Futura Sciences</h3>
+        <p>Une vulgarisation quotidienne et accessible : espace, physique, chimie, planète et innovations.</p>
+        <p class="meta"><span>futura-sciences.com</span></p>
+        <span class="go">Ouvrir le site ↗</span>
+      </a>
+      <a class="card" href="https://theconversation.com/fr" target="_blank" rel="noopener">
+        <span class="level-num">VULGARISATION · UNIVERSITAIRE</span>
+        <h3>The Conversation France</h3>
+        <p>Des analyses écrites par des universitaires : énergie, climat, espace et enjeux de société des sciences.</p>
+        <p class="meta"><span>theconversation.com/fr</span></p>
+        <span class="go">Ouvrir le site ↗</span>
+      </a>
+    </div>
   </div>
 
   <div class="filters" role="group" aria-label="Filtrer les articles par thème">
@@ -429,14 +531,14 @@ footer nav button:hover{background:rgba(255,255,255,.12);color:#fff}
     <button data-filter="climat" aria-pressed="false">Climat &amp; énergie</button>
   </div>
 
-  <article class="featured" data-theme="physique">
+  <article class="featured" data-theme="espace">
     <div class="feat-body">
-      <span class="tag">À la une — exemple</span>
-      <h3>Mesurer l’invisible : quand les instruments repoussent les limites</h3>
-      <p>Chaque progrès de mesure ouvre une fenêtre sur des phénomènes jusque-là inaccessibles : ondes gravitationnelles, exoplanètes, particules éphémères. Un article de fond sur la façon dont les physiciens fabriquent des instruments toujours plus sensibles — et sur ce qu’ils en apprennent.</p>
-      <div class="inclass"><strong>En classe :</strong> prolonge le travail sur les mesures et les incertitudes (1<sup>re</sup> STL) et les ondes (Terminale Spé). Ordres de grandeur à discuter en début de séance.</div>
-      <p class="meta" style="margin-top:14px"><span>Physique</span><span>Source : à compléter</span><span>Lecture : 8 min</span></p>
-      <button class="read-btn" style="margin-top:12px" data-article="Mesurer l’invisible">Lire l’article →</button>
+      <span class="tag">À la une — 27 décembre 2026</span>
+      <h3>Bennu : des briques de la biochimie dans un astéroïde</h3>
+      <p>En décembre 2026, deux études — parues dans <em>Nature</em> le 2 décembre et dans <em>Nature Astronomy</em> le 11 décembre — ont identifié, dans les échantillons de l’astéroïde Bennu rapportés par la mission OSIRIS-REx, des phosphoesters et des polyphosphates. Ces composés complètent l’inventaire des briques nécessaires à l’ATP, la molécule qui transporte l’énergie dans les cellules. Précision importante : ni l’ATP intact, ni la vie n’ont été détectés — mais les ingrédients, eux, étaient déjà là, dans un astéroïde.</p>
+      <div class="inclass"><strong>En classe :</strong> un pont direct vers la chimie organique et la question de l’origine des molécules du vivant — d’où viennent les briques de la biochimie terrestre ? À relier aux chapitres sur les molécules organiques et, en enseignement scientifique, à l’histoire de la Terre.</div>
+      <p class="meta" style="margin-top:14px"><span>Espace · Chimie</span><span>Source : Nature / Nature Astronomy via NASA</span><span>Décembre 2026</span></p>
+      <a class="read-btn" style="margin-top:12px;display:inline-flex;text-decoration:none" href="https://www.nasa.gov" target="_blank" rel="noopener">Suivre sur le site de la NASA ↗</a>
     </div>
     <div class="feat-side">
       <span class="level-num" style="color:#5fd4dc">POURQUOI CETTE RUBRIQUE ?</span>
@@ -510,17 +612,6 @@ footer nav button:hover{background:rgba(255,255,255,.12);color:#fff}
       </ul>
     </div>
   </div>
-
-  <div class="panel" style="margin-top:16px">
-    <h3>Sources que je suis <span class="tag">Liens à brancher</span></h3>
-    <ul class="sources">
-      <li>CNRS Le Journal <span>Recherche française, toutes disciplines</span></li>
-      <li>Pour la Science <span>Articles de fond, par les chercheurs</span></li>
-      <li>The Conversation <span>Analyse et vulgarisation universitaires</span></li>
-      <li>CEA <span>Énergie, matière, technologies</span></li>
-      <li>ESA <span>Espace européen, missions et images</span></li>
-    </ul>
-  </div>
 </section>
 
 </main>
@@ -557,18 +648,25 @@ var LEVELS = {
     week:{task:"Relire le chapitre « Réfraction et dispersion de la lumière » et faire les exercices 8 et 12 p. 214.",
           note:"TP de jeudi : mesure d’un indice de réfraction — apporter la calculatrice."},
     cours:[
-      {t:"Composition d’un système chimique",d:"Espèces chimiques, corps purs et mélanges, identification par des tests.",f:"PDF"},
-      {t:"La quantité de matière — la mole",d:"Masse molaire, nombre d’Avogadro, concentration en quantité de matière.",f:"PDF"},
-      {t:"Transformation chimique",d:"Réactifs, produits, équation de réaction et bilan de matière.",f:"PDF"},
-      {t:"Signaux et capteurs",d:"Signaux électriques, loi d’Ohm, capteurs et chaîne de mesure.",f:"PDF"},
-      {t:"Émission et perception d’un son",d:"Fréquence, période, niveau d’intensité sonore.",f:"PDF"},
-      {t:"Réfraction et dispersion de la lumière",d:"Lois de Snell-Descartes, indice de réfraction, prisme et spectres.",f:"PDF"}
+      {t:"Chap. 1 — Émission et réception d’un son",d:"Production d’un son, propagation, fréquence et perception.",f:"PDF",href:"documents/seconde/cours-emission-reception-son.pdf"},
+      {t:"Chap. 1 — Spectre",d:"Spectres d’émission et d’absorption, identification d’espèces chimiques.",f:"PDF",href:"documents/seconde/cours-spectre.pdf"},
+      {t:"Chap. 2 — Corps purs et mélanges",d:"Composition d’un système chimique, mélanges homogènes et hétérogènes.",f:"PDF",href:"documents/seconde/cours-corps-purs-melanges.pdf"},
+      {t:"Chap. 3 — L’atome",d:"Structure de l’atome, noyau, électrons et élément chimique.",f:"PDF",href:"documents/seconde/cours-atome.pdf"},
+      {t:"Chap. 3 — Entité plus stable",d:"Configurations électroniques et stabilité des entités chimiques.",f:"PDF",href:"documents/seconde/cours-entite-plus-stable.pdf"},
+      {t:"Chap. 4 — Décrire un mouvement",d:"Trajectoire, vitesse et description du mouvement d’un système.",f:"PDF",href:"documents/seconde/cours-mouvement.pdf"},
+      {t:"Chap. 5 — Actions mécaniques",d:"Forces, interactions et modélisation des actions mécaniques.",f:"PDF",href:"documents/seconde/cours-actions-mecaniques.pdf"},
+      {t:"Chap. 6 — Inertie",d:"Principe d’inertie et effets des forces sur le mouvement.",f:"PDF",href:"documents/seconde/cours-inertie.pdf"},
+      {t:"Chap. 7 — La mole",d:"Quantité de matière, masse molaire et nombre d’Avogadro.",f:"PDF",href:"documents/seconde/cours-la-mole.pdf"},
+      {t:"Chap. 8 — Transformation chimique",d:"Réactifs, produits et équation de réaction.",f:"PDF",href:"documents/seconde/cours-transformation-chimique.pdf"}
     ],
     tp:[
-      {t:"TP — Identification d’espèces chimiques",d:"Tests caractéristiques et chromatographie sur couche mince.",f:"Sujet TP"},
-      {t:"TP — Préparer une solution",d:"Dissolution et dilution, verrerie jaugée.",f:"Sujet TP"},
-      {t:"TP — Détermination de g",d:"Poids et masse : exploiter la pente d’un graphique.",f:"Sujet TP"},
-      {t:"TP — Mesure d’un indice de réfraction",d:"Demi-cylindre de plexiglas et lois de Snell-Descartes.",f:"Sujet TP"}
+      {t:"TP — Son",d:"Émission et réception d’un son : mesures et exploitation.",f:"TP",href:"documents/seconde/tp-son.pdf"},
+      {t:"TP — Spectre",d:"Observation et exploitation de spectres.",f:"TP",href:"documents/seconde/tp-spectre.pdf"},
+      {t:"TP — Corps purs et mélanges",d:"Identification et séparation de constituants d’un mélange.",f:"TP",href:"documents/seconde/tp-corps-purs-melanges.pdf"},
+      {t:"TP — Chromatographie",d:"Séparation et identification par chromatographie.",f:"TP",href:"documents/seconde/tp-chromatographie.pdf"},
+      {t:"TP — Ions",d:"Identification d’ions par des tests caractéristiques.",f:"TP",href:"documents/seconde/tp-ions.pdf"},
+      {t:"TP — Ions (difficile)",d:"Version approfondie : identification d’ions.",f:"TP",href:"documents/seconde/tp-ions-difficile.pdf"},
+      {t:"TP — Mouvement",d:"Étude expérimentale d’un mouvement.",f:"TP",href:"documents/seconde/tp-mouvement.pdf"}
     ],
     progression:[
       {w:"Sept. – oct.",t:"Constitution et transformations de la matière",d:"Systèmes chimiques, mole, solutions.",now:false},
@@ -706,7 +804,7 @@ function renderLevel(key){
     '</div>' +
     '<div class="searchrow" id="searchrow">' +
       '<input type="search" id="doc-search" placeholder="Rechercher un chapitre, un TP…" aria-label="Rechercher dans la rubrique">' +
-      '<span class="tag">Documents d’exemple</span>' +
+      '<span class="tag" id="doc-tag">Documents d’exemple</span>' +
     '</div>' +
     '<div id="level-body"></div>';
 
@@ -746,6 +844,16 @@ function renderLevelBody(filter){
   }
 
   searchrow.style.display = "flex";
+  var tagEl = document.getElementById("doc-tag");
+  if (tagEl){
+    if (currentLevel === "seconde"){
+      tagEl.textContent = currentTab === "cours" ? "10 cours — PDF élèves" : "7 TP — PDF élèves";
+      tagEl.className = "tag teal";
+    } else {
+      tagEl.textContent = "Documents d’exemple";
+      tagEl.className = "tag";
+    }
+  }
   var items = L[currentTab].filter(function(it){
     return !q || (it.t + " " + it.d).toLowerCase().indexOf(q) !== -1;
   });
@@ -755,12 +863,14 @@ function renderLevelBody(filter){
   }
   var html = '<div class="doc-list">';
   items.forEach(function(it){
+    var action = it.href
+      ? '<a class="open" href="' + it.href + '" target="_blank" rel="noopener">Ouvrir le PDF ↗</a>'
+      : '<button class="open" data-doc="' + it.t.replace(/"/g, "&quot;") + '">Ouvrir</button>';
     html += '<div class="doc"><span class="kind' + (currentTab === "tp" ? " tp" : "") + '">' + it.f + '</span>' +
-      '<div><h3>' + it.t + '</h3><p>' + it.d + '</p></div>' +
-      '<button class="open" data-doc="' + it.t.replace(/"/g, "&quot;") + '">Ouvrir</button></div>';
+      '<div><h3>' + it.t + '</h3><p>' + it.d + '</p></div>' + action + '</div>';
   });
   body.innerHTML = html + "</div>";
-  body.querySelectorAll(".open").forEach(function(btn){
+  body.querySelectorAll("button.open").forEach(function(btn){
     btn.addEventListener("click", function(){
       toast("Maquette : « " + btn.getAttribute("data-doc") + " » sera branché sur le vrai document.");
     });
@@ -894,6 +1004,122 @@ show((location.hash || "#accueil").replace("#", "") || "accueil");
       toast("Maquette : « " + btn.getAttribute("data-article") + " » pointera vers l’article choisi.");
     });
   });
+})();
+
+/* ---------- actualité scientifique : titres automatiques (actualites.json) ---------- */
+(function(){
+  var section = document.getElementById("auto-news");
+  var list = document.getElementById("auto-news-list");
+  var updated = document.getElementById("auto-news-updated");
+  if (!section || !list || !window.fetch) return;
+
+  var DOMAINES = {
+    "physique": "Physique",
+    "chimie": "Chimie",
+    "informatique": "Informatique",
+    "mathematiques": "Mathématiques",
+    "maths": "Mathématiques",
+    "medecine": "Médecine",
+    "sciences": "Sciences"
+  };
+
+  function normalize(value){
+    return String(value || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  }
+  function pick(obj, keys){
+    for (var i = 0; i < keys.length; i++){
+      if (obj && obj[keys[i]] != null && obj[keys[i]] !== "") return obj[keys[i]];
+    }
+    return "";
+  }
+  function formatDate(value, withTime){
+    var raw = String(value || "");
+    var dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(raw);
+    var d = dateOnly
+      ? new Date(+raw.slice(0,4), +raw.slice(5,7) - 1, +raw.slice(8,10))
+      : new Date(raw);
+    if (isNaN(d.getTime())) return "";
+    var opts = {day:"numeric", month:"long", year:"numeric"};
+    if (withTime && !dateOnly){ opts.hour = "2-digit"; opts.minute = "2-digit"; }
+    return new Intl.DateTimeFormat("fr-FR", opts).format(d);
+  }
+
+  fetch("actualites.json", {cache:"no-cache"})
+    .then(function(res){
+      if (!res.ok) throw new Error("actualites.json absent");
+      return res.json();
+    })
+    .then(function(data){
+      var articles = Array.isArray(data) ? data : (data && data.articles);
+      if (!Array.isArray(articles) || !articles.length) return;
+
+      var items = articles.filter(function(a){
+        return a && pick(a, ["titre","title"]);
+      }).slice();
+      if (!items.length) return;
+      items.sort(function(a, b){
+        var da = new Date(pick(a, ["date","publie_le","published","published_at"])).getTime() || 0;
+        var db = new Date(pick(b, ["date","publie_le","published","published_at"])).getTime() || 0;
+        return db - da;
+      });
+
+      items.forEach(function(a){
+        var titre = String(pick(a, ["titre","title"]));
+        var lien = String(pick(a, ["lien","url","link","href"]) || "");
+        var source = String(pick(a, ["source","site","editeur"]) || "");
+        var dateBrute = pick(a, ["date","publie_le","published","published_at"]);
+        var domaineKey = normalize(pick(a, ["domaine","domain","categorie","category"]));
+        if (!DOMAINES[domaineKey]) domaineKey = "sciences";
+
+        var item = document.createElement("article");
+        item.className = "auto-item";
+
+        var h = document.createElement("h3");
+        if (/^https?:\/\//i.test(lien)){
+          var link = document.createElement("a");
+          link.href = lien;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = titre;
+          h.appendChild(link);
+        } else {
+          h.textContent = titre;
+        }
+        item.appendChild(h);
+
+        var meta = document.createElement("div");
+        meta.className = "auto-meta";
+        var badge = document.createElement("span");
+        badge.className = "domain-badge " + domaineKey;
+        badge.textContent = DOMAINES[domaineKey];
+        meta.appendChild(badge);
+        if (source){
+          var src = document.createElement("span");
+          src.textContent = source;
+          meta.appendChild(src);
+        }
+        var dateTxt = formatDate(dateBrute, false);
+        if (dateTxt){
+          var time = document.createElement("time");
+          time.dateTime = String(dateBrute);
+          time.textContent = dateTxt;
+          meta.appendChild(time);
+        }
+        item.appendChild(meta);
+        list.appendChild(item);
+      });
+
+      var maj = pick(data, ["mis_a_jour","updated_at","generated_at","date_maj"]);
+      var majTxt = formatDate(maj, true);
+      updated.textContent = majTxt ? "Mis à jour le " + majTxt : "";
+      updated.hidden = !majTxt;
+      section.hidden = false;
+    })
+    .catch(function(){
+      /* Fichier absent (aperçu hors dépôt GitHub) : la section reste masquée. */
+      section.hidden = true;
+    });
 })();
 </script>
 </body>
