@@ -316,9 +316,7 @@ footer nav button:hover{background:rgba(255,255,255,.12);color:#fff}
     <nav class="main" aria-label="Navigation principale">
       <button data-nav="accueil">Accueil</button>
       <button data-nav="seconde">Seconde</button>
-      <button data-nav="stl">1<sup>re</sup> STL</button>
       <button data-nav="ens-sci">Ens. scientifique</button>
-      <button data-nav="terminale">Term. Spé</button>
       <button data-nav="liens">Liens utiles</button>
       <button data-nav="actualites" class="actu">Actualité scientifique</button>
     </nav>
@@ -361,7 +359,7 @@ footer nav button:hover{background:rgba(255,255,255,.12);color:#fff}
       <div class="annonce"><span class="date">LUN.</span>
         <p>Devoir surveillé commun de Seconde<small>Chapitres 4 et 5 — calculatrice autorisée, formulaire fourni.</small></p></div>
       <div class="annonce"><span class="date">MER.</span>
-        <p>TP de Terminale Spé déplacé en salle de chimie<small>Pensez à la blouse et aux lunettes de protection.</small></p></div>
+        <p>TP de Seconde déplacé en salle de chimie<small>Pensez à la blouse et aux lunettes de protection.</small></p></div>
       <div class="annonce"><span class="date">VEN.</span>
         <p>Club sciences, 12 h 45 en salle 214<small>Suite du projet roller-coaster en papier : tests des prototypes.</small></p></div>
     </div>
@@ -559,7 +557,7 @@ footer nav button:hover{background:rgba(255,255,255,.12);color:#fff}
       <span class="level-num">CHIMIE</span>
       <h3>Batteries : recycler plutôt qu’extraire</h3>
       <p>Hydrométallurgie, solvants plus doux, récupération du lithium : la chimie des matériaux cherche à boucler le cycle des batteries. <span class="tag">Exemple</span></p>
-      <p class="meta"><span>Term. Spé · Électrochimie</span><span>Source : à compléter</span></p>
+      <p class="meta"><span>Seconde · Électrochimie</span><span>Source : à compléter</span></p>
       <button class="read-btn" data-article="Batteries : recycler plutôt qu’extraire">Lire →</button>
     </article>
     <article class="card" data-theme="climat">
@@ -573,14 +571,14 @@ footer nav button:hover{background:rgba(255,255,255,.12);color:#fff}
       <span class="level-num">PHYSIQUE</span>
       <h3>Le quantique sort du laboratoire</h3>
       <p>Capteurs ultra-précis, communications chiffrées, calcul : les technologies quantiques commencent à trouver leurs usages. <span class="tag">Exemple</span></p>
-      <p class="meta"><span>Term. Spé · Ondes et matière</span><span>Source : à compléter</span></p>
+      <p class="meta"><span>Seconde · Ondes et matière</span><span>Source : à compléter</span></p>
       <button class="read-btn" data-article="Le quantique sort du laboratoire">Lire →</button>
     </article>
     <article class="card" data-theme="chimie">
       <span class="level-num">CHIMIE</span>
       <h3>Catalyse : faire réagir sans gaspiller</h3>
       <p>Un bon catalyseur accélère une réaction sans être consommé. Les chimistes en conçoivent de nouveaux, inspirés parfois des enzymes. <span class="tag">Exemple</span></p>
-      <p class="meta"><span>Term. Spé · Cinétique</span><span>Source : à compléter</span></p>
+      <p class="meta"><span>Seconde · Cinétique</span><span>Source : à compléter</span></p>
       <button class="read-btn" data-article="Catalyse : faire réagir sans gaspiller">Lire →</button>
     </article>
     <article class="card" data-theme="espace">
@@ -625,9 +623,7 @@ footer nav button:hover{background:rgba(255,255,255,.12);color:#fff}
     <nav aria-label="Pied de page">
       <button data-nav="accueil">Accueil</button>
       <button data-nav="seconde">Seconde</button>
-      <button data-nav="stl">1<sup>re</sup> STL</button>
       <button data-nav="ens-sci">Ens. scientifique</button>
-      <button data-nav="terminale">Term. Spé</button>
       <button data-nav="liens">Liens utiles</button>
       <button data-nav="actualites">Actualité scientifique</button>
     </nav>
@@ -675,31 +671,6 @@ var LEVELS = {
       {w:"Mars – juin",t:"Énergie et transformations chimiques",d:"Énergie électrique, avancement d’une réaction.",now:false}
     ]
   },
-  "stl": {
-    num:"1RE STL", name:"Première STL", full:"Première STL — physique-chimie",
-    desc:"Sciences et technologies de laboratoire : mesures, analyse chimique et physique appliquée, avec beaucoup de pratique au labo.",
-    themes:["Mesures","Dosages","Optique","Énergie"],
-    week:{task:"Préparer le compte rendu du TP « Dosage par étalonnage » pour la séance de vendredi.",
-          note:"Revoir la fiche méthode « Incertitudes de mesure » avant le TP."},
-    cours:[
-      {t:"Mesures et incertitudes",d:"Répétabilité, incertitude-type, écriture d’un résultat de mesure.",f:"PDF"},
-      {t:"Solutions et concentrations",d:"Concentration en masse et en quantité de matière, dilutions.",f:"PDF"},
-      {t:"Dosages par étalonnage",d:"Courbes d’étalonnage, spectrophotométrie, loi de Beer-Lambert.",f:"PDF"},
-      {t:"Optique géométrique",d:"Lentilles minces, images, instruments d’optique du laboratoire.",f:"PDF"},
-      {t:"Énergie et puissance",d:"Conversions d’énergie, rendement, puissance électrique.",f:"PDF"}
-    ],
-    tp:[
-      {t:"TP — Étalonnage d’une verrerie",d:"Mesures répétées et incertitudes.",f:"Sujet TP"},
-      {t:"TP — Dosage spectrophotométrique",d:"Détermination d’une concentration inconnue.",f:"Sujet TP"},
-      {t:"TP — Focale d’une lentille",d:"Méthode d’autocollimation et de Bessel.",f:"Sujet TP"}
-    ],
-    progression:[
-      {w:"Sept. – oct.",t:"Outils du laboratoire",d:"Mesures, incertitudes, sécurité.",now:false},
-      {w:"Nov. – janv.",t:"Analyse chimique",d:"Solutions, dosages, étalonnage.",now:true},
-      {w:"Févr. – avril",t:"Optique et images",d:"Lentilles, instruments, capteurs.",now:false},
-      {w:"Mai – juin",t:"Énergie",d:"Puissance, rendement, conversions.",now:false}
-    ]
-  },
   "ens-sci": {
     num:"1RE · TLE", name:"Enseignement scientifique", full:"Enseignement scientifique — Première & Terminale",
     desc:"Le tronc commun scientifique : énergie, climat, son, numérique… pour comprendre le monde avec des outils de physique et de chimie.",
@@ -724,33 +695,6 @@ var LEVELS = {
       {w:"Mars – juin",t:"La Terre et le vivant",d:"Âge de la Terre, biodiversité, modèles.",now:false}
     ]
   },
-  "terminale": {
-    num:"TLE SPÉ", name:"Terminale Spécialité", full:"Terminale — Spécialité physique-chimie",
-    desc:"Le programme de spécialité en vue du bac : cinétique, équilibres acido-basiques, mécanique, ondes et énergie.",
-    themes:["Cinétique","Acide-base","Mécanique","Ondes"],
-    week:{task:"Terminer l’exercice type bac « Cinétique d’une hydrolyse » et relire la fiche « Équilibres acido-basiques ».",
-          note:"ECE blanc la semaine prochaine : revoir les gestes de titrage."},
-    cours:[
-      {t:"Cinétique chimique",d:"Vitesse de réaction, facteurs cinétiques, catalyse.",f:"PDF"},
-      {t:"Équilibres acido-basiques",d:"pH, couples acide/base, constantes d’équilibre, titrages.",f:"PDF"},
-      {t:"Mécanique — lois de Newton",d:"Vecteurs, accélération, mouvements dans un champ uniforme.",f:"PDF"},
-      {t:"Ondes mécaniques et diffraction",d:"Propagation, diffraction, interférences.",f:"PDF"},
-      {t:"Énergie et transferts thermiques",d:"Premier principe, flux thermique, résistance thermique.",f:"PDF"},
-      {t:"Évolution spontanée d’un système",d:"Critère d’évolution, piles et électrolyse.",f:"PDF"}
-    ],
-    tp:[
-      {t:"TP — Suivi cinétique par spectrophotométrie",d:"Temps de demi-réaction et loi de vitesse.",f:"Sujet TP"},
-      {t:"TP — Titrage pH-métrique",d:"Dosage d’un acide faible par une base forte.",f:"Sujet TP"},
-      {t:"TP — Diffraction de la lumière",d:"Mesure d’une longueur d’onde au laser.",f:"Sujet TP"},
-      {t:"TP — Chute et vidéo",d:"Pointage vidéo et exploitation des vecteurs vitesse.",f:"Sujet TP"}
-    ],
-    progression:[
-      {w:"Sept. – oct.",t:"Cinétique et équilibres",d:"Vitesses, pH, titrages.",now:false},
-      {w:"Nov. – janv.",t:"Mécanique",d:"Newton, champs, énergie mécanique.",now:true},
-      {w:"Févr. – mars",t:"Ondes et lumière",d:"Diffraction, interférences, effet Doppler.",now:false},
-      {w:"Avril – juin",t:"Révisions bac & ECE",d:"Annales, épreuves expérimentales blanches.",now:false}
-    ]
-  }
 };
 
 /* ---------- toast ---------- */
