@@ -1,0 +1,37 @@
+name: Mise à jour des actualités
+
+on:
+  schedule:
+    # Tous les jours à 05:17 UTC (06:17 ou 07:17 à Paris selon la saison)
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualites:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Lire les flux RSS et générer actualites.json
+        run: python scripts/maj-actualites.py
+
+      - name: Publier si le fichier a changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add actualites.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement, rien à publier."
+          else
+            git commit -m "Actualités scientifiques : mise à jour automatique"
+            git push
+          fi
