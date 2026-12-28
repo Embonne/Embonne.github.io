@@ -419,7 +419,7 @@ details.chap .doc-list{margin-bottom:14px}
 <!-- ================= ACTUALITÉ SCIENTIFIQUE ================= -->
 <section class="view" id="view-actualites">
   <div class="actu-hero">
-    <p class="dateline">Suivi mis à jour le 27 décembre 2026</p>
+    <p class="dateline">Suivi mis à jour le 28 décembre 2026</p>
     <h1>Actualité scientifique</h1>
     <p>Un suivi des sites d’information scientifique — institutions, magazines et vulgarisation — en physique, chimie, espace et climat. Les sources que je consulte, et l’actualité choisie pour son lien avec les programmes du lycée.</p>
   </div>
@@ -428,6 +428,82 @@ details.chap .doc-list{margin-bottom:14px}
     <div class="section-head"><h2>Derniers titres des sources suivies — mise à jour automatique quotidienne</h2></div>
     <p class="updated" id="auto-news-updated"></p>
     <div class="auto-list" id="auto-news-list"></div>
+  </div>
+
+  <div style="margin-top:34px">
+    <div class="section-head"><h2>La sélection de la semaine</h2></div>
+  <div class="filters" role="group" aria-label="Filtrer les articles par thème">
+    <button data-filter="tout" aria-pressed="true">Tous</button>
+    <button data-filter="physique" aria-pressed="false">Physique</button>
+    <button data-filter="chimie" aria-pressed="false">Chimie</button>
+    <button data-filter="informatique" aria-pressed="false">Informatique</button>
+    <button data-filter="mathematiques" aria-pressed="false">Mathématiques</button>
+    <button data-filter="medecine" aria-pressed="false">Médecine</button>
+  </div>
+
+  <div class="grid actu" id="actu-grid">
+    <article class="card" data-theme="physique">
+      <span class="domain-badge physique">Physique</span>
+      <h3>Hera photographie Didymos et Dimorphos en pleine lumière</h3>
+      <p class="summary">La sonde européenne Hera a photographié les astéroïdes Didymos (730 m) et sa lune Dimorphos (151 m) à seulement 13,8 km, le Soleil dans le dos : sans ombres, c’est la luminosité de surface qui parle. La crête équatoriale de Didymos, qui tourne en 2,2 h, paraît plus brillante que ses pôles, et l’on voit de profil le cratère laissé par l’impact de la sonde DART de la NASA en 2022. La gravité des deux astéroïdes est si faible que Hera ne peut pas orbiter classiquement : elle enchaîne des arcs hyperboliques à environ 12 cm/s.</p>
+      <div class="inclass"><strong>En classe :</strong> gravitation et mouvement — pourquoi une sonde doit-elle avancer si lentement près d’un petit astéroïde, et que devient la notion d’orbite quand l’attraction est minuscule ?</div>
+      <p class="meta"><span>Source : ESA</span><span>23 décembre 2026</span></p>
+      <a class="read-btn" href="https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight" target="_blank" rel="noopener">Lire l’article ↗</a>
+    </article>
+    <article class="card" data-theme="chimie">
+      <span class="domain-badge chimie">Chimie</span>
+      <h3>Que contient vraiment l’« arôme vanille » ?</h3>
+      <p class="summary">Derrière l’odeur de vanille se cache une molécule vedette, la vanilline (C₈H₈O₃) : c’est exactement la même espèce chimique qu’elle soit extraite de la gousse ou produite par synthèse. La différence est ailleurs : la gousse naturelle contient des centaines d’autres composés aromatiques qui enrichissent le parfum, là où la vanilline pure ne donne qu’une seule note.</p>
+      <div class="inclass"><strong>En classe :</strong> corps purs et mélanges, extraction ou synthèse d’une espèce chimique — une molécule « naturelle » et la même molécule « de synthèse » sont-elles différentes ?</div>
+      <p class="meta"><span>Source : Pour la Science</span><span>26 décembre 2026</span></p>
+      <a class="read-btn" href="https://www.pourlascience.fr/sr/science-gastronomie/que-contient-vraiment-l-arome-vanille-29913.php" target="_blank" rel="noopener">Lire l’article ↗</a>
+    </article>
+    <article class="card" data-theme="informatique">
+      <span class="domain-badge informatique">Informatique</span>
+      <h3>2 millions d’euros pour rendre la génération de code informatique par intelligence artificielle plus fiable</h3>
+      <p class="summary">Le Conseil européen de la recherche accorde 2 millions d’euros sur 5 ans à Nathanaël Fijalkow, chercheur CNRS au LaBRI (Bordeaux), pour son projet LOGOS. Les grands modèles de langage produisent du code en quantité, mais sans garantie qu’il fasse exactement ce qu’on demande — inacceptable pour piloter un avion ou assister un chirurgien. LOGOS veut combiner ces modèles statistiques avec des méthodes « symboliques », fondées sur la logique, qui démontrent que le code produit respecte les propriétés demandées : du code généré et prouvé.</p>
+      <div class="inclass"><strong>En classe :</strong> tester un programme ne prouve pas qu’il est toujours correct ; qu’est-ce qu’une preuve de programme, et pourquoi devient-elle cruciale quand l’IA écrit le code ?</div>
+      <p class="meta"><span>Source : CNRS</span><span>10 décembre 2026</span></p>
+      <a class="read-btn" href="https://www.aquitaine.cnrs.fr/fr/cnrsinfo/2-millions-deuros-pour-rendre-la-generation-de-code-informatique-par-intelligence" target="_blank" rel="noopener">Lire l’article ↗</a>
+    </article>
+    <article class="card" data-theme="mathematiques">
+      <span class="domain-badge mathematiques">Mathématiques</span>
+      <h3>Une cartographie de l’IA entre logiciels de preuves mathématiques et IA génératives</h3>
+      <p class="summary">L’intelligence artificielle recouvre deux grandes familles : l’approche symbolique, fondée sur des règles logiques explicites, dominante jusqu’aux années 1990, et l’approche statistique, qui apprend des régularités dans les données et s’est imposée depuis les années 2010 avec les réseaux de neurones profonds. Les assistants de preuve, logiciels qui vérifient chaque étape d’une démonstration mathématique, sont au cœur des progrès récents des modèles d’IA en mathématiques ; l’avenir semble aux systèmes « neuro-symboliques » qui hybrident les deux approches.</p>
+      <div class="inclass"><strong>En classe :</strong> qu’est-ce qu’une démonstration ? Un logiciel qui vérifie chaque étape logique peut-il remplacer la compréhension humaine d’une preuve ?</div>
+      <p class="meta"><span>Source : The Conversation France (Stephan Clémençon et Matthieu Labeau)</span><span>18 décembre 2026</span></p>
+      <a class="read-btn" href="https://theconversation.com/une-cartographie-de-lia-entre-logiciels-de-preuves-mathematiques-et-ia-generatives-298764" target="_blank" rel="noopener">Lire l’article ↗</a>
+    </article>
+    <article class="card" data-theme="medecine">
+      <span class="domain-badge medecine">Médecine</span>
+      <h3>Vaccin sur mesure, tumeur qui disparaît sans chirurgie… Les progrès réalisés en 2026 pourraient marquer un tournant dans notre manière de combattre le cancer</h3>
+      <p class="summary">Parmi les avancées de 2026 contre le cancer, un vaccin à ARN messager fabriqué sur mesure pour chaque patient, à partir des mutations de sa propre tumeur (l’intismeran autogene), a franchi une étape décisive contre le mélanome : dans un essai de phase III sur 1 137 patients opérés, associé à une immunothérapie, 82,2 % des patients étaient en vie sans récidive à deux ans, contre 70 % avec l’immunothérapie seule. Ce n’est pas encore un traitement disponible : c’est un résultat d’essai clinique, à confirmer avant toute autorisation.</p>
+      <div class="inclass"><strong>En classe :</strong> immunité et ARN messager — comment apprendre au système immunitaire à reconnaître les cellules tumorales d’un patient en particulier ?</div>
+      <p class="meta"><span>Source : Futura Sciences</span><span>28 décembre 2026</span></p>
+      <a class="read-btn" href="https://www.futura-sciences.com/sante/actualites/cancer-vaccin-mesure-tumeur-disparait-chirurgie-progres-realises-2026-pourraient-marquer-tournant-notre-maniere-combattre-cancer-140332/" target="_blank" rel="noopener">Lire l’article ↗</a>
+    </article>
+  </div>
+  <div class="empty" id="actu-empty" hidden style="margin-top:16px">Aucun article dans ce thème pour le moment.</div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>Brèves <span class="tag">Exemple</span></h3>
+      <ul class="breves">
+        <li><span class="date">cette sem.</span><p>Une brève courte : un résultat, un chiffre, un lien vers la source.<small>Le format « lu en une minute » entre deux cours.</small></p></li>
+        <li><span class="date">sem. passée</span><p>Autre brève d’exemple, rangée de la plus récente à la plus ancienne.<small>Les archives resteront consultables ici.</small></p></li>
+        <li><span class="date">le mois dern.</span><p>Troisième emplacement : prix, mission, découverte ou anniversaire scientifique.</p></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Lire une actu en scientifique</h3>
+      <ul class="checklist">
+        <li>Remonter à la source : l’article de recherche ou le communiqué du laboratoire, pas seulement le titre.</li>
+        <li>Repérer les ordres de grandeur et les incertitudes annoncées.</li>
+        <li>Distinguer un résultat isolé d’un consensus établi par plusieurs équipes.</li>
+        <li>Se demander : qu’est-ce qui pourrait infirmer ce résultat ?</li>
+      </ul>
+    </div>
+  </div>
   </div>
 
   <div style="margin-top:34px">
@@ -883,6 +959,10 @@ function selectAnim(key){
  });
 })();
 
+document.addEventListener("click",function(e){var b=e.target.closest("[data-filter]");if(!b)return;
+ document.querySelectorAll("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+ var f=b.getAttribute("data-filter");
+ document.querySelectorAll("[data-theme]").forEach(function(card){card.style.display=(f==="tout"||card.getAttribute("data-theme")===f)?"":"none";});});
 /* ---------- navigation ---------- */
 function show(view){
   document.querySelectorAll(".view").forEach(function(s){ s.classList.remove("active"); });
