@@ -670,7 +670,7 @@ function toast(msg){
 
 /* ---------- accueil : cartes niveaux ---------- */
 (function(){
-  var cards = document.getElementById("level-cards");
+  var cards = document.getElementById("level-cards"); if(!cards) return;
   Object.keys(LEVELS).forEach(function(key){
     var L = LEVELS[key];
     var card = document.createElement("button");
