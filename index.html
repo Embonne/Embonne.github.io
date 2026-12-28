@@ -743,7 +743,7 @@ function renderLevelBody(filter){
     function docHtml(it, kind){
       return '<div class="doc"><span class="kind' + (kind === "tp" ? " tp" : "") + '">' + it.f + '</span>' +
         '<div><h3>' + it.t + '</h3><p>' + it.d + '</p></div>' +
-        '<a class="open" href="' + it.href + '" target="_blank" rel="noopener">Ouvrir le PDF ↗</a></div>';
+        '<button class="open" data-pdf="' + it.href + '" data-title="' + it.t.replace(/"/g, "&quot;") + '">Lire le PDF</button>' + '</div>';
     }
     var out = "";
     L.chapitres.forEach(function(ch){
@@ -781,7 +781,7 @@ function renderLevelBody(filter){
   var html = '<div class="doc-list">';
   items.forEach(function(it){
     var action = it.href
-      ? '<a class="open" href="' + it.href + '" target="_blank" rel="noopener">Ouvrir le PDF ↗</a>'
+      ? '<button class="open" data-pdf="' + it.href + '" data-title="' + it.t.replace(/"/g, "&quot;") + '">Lire le PDF</button>'
       : '<button class="open" data-doc="' + it.t.replace(/"/g, "&quot;") + '">Ouvrir</button>';
     html += '<div class="doc"><span class="kind' + (currentTab === "tp" ? " tp" : "") + '">' + it.f + '</span>' +
       '<div><h3>' + it.t + '</h3><p>' + it.d + '</p></div>' + action + '</div>';
@@ -937,6 +937,29 @@ show((location.hash || "#accueil").replace("#", "") || "accueil");
       /* Fichier absent (aperçu hors dépôt GitHub) : la section reste masquée. */
       section.hidden = true;
     });
+})();
+</script>
+<div id="pdf-viewer" hidden style="position:fixed;inset:0;z-index:998;background:rgba(5,10,20,.92);display:flex;flex-direction:column;padding:14px;box-sizing:border-box">
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+    <strong id="pdf-title" style="color:#fff;flex:1;min-width:200px"></strong>
+    <a id="pdf-download" href="#" download style="color:#06202a;background:#5fd4dc;padding:9px 14px;border-radius:10px;font-weight:700;text-decoration:none">Télécharger</a>
+    <button id="pdf-close" style="padding:9px 14px;border:0;border-radius:10px;background:#fff;font-weight:700;cursor:pointer">Fermer ✕</button>
+  </div>
+  <iframe id="pdf-frame" title="Lecture du PDF" style="flex:1;width:100%;border:0;border-radius:12px;background:#fff"></iframe>
+</div>
+<script>
+(function(){
+ var box=document.getElementById("pdf-viewer"),frame=document.getElementById("pdf-frame");
+ function close(){box.hidden=true;box.style.display="none";frame.src="about:blank";document.body.style.overflow="";}
+ document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-pdf]"); if(!b) return;
+  document.getElementById("pdf-title").textContent=b.getAttribute("data-title")||"Document";
+  document.getElementById("pdf-download").href=b.getAttribute("data-pdf");
+  frame.src=b.getAttribute("data-pdf");
+  box.hidden=false;box.style.display="flex";document.body.style.overflow="hidden";
+ });
+ document.getElementById("pdf-close").addEventListener("click",close);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close();});
 })();
 </script>
 </body>
