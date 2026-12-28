@@ -731,16 +731,16 @@ function renderLevelBody(filter){
 
 /* ---------- animations par chapitre ---------- */
 var ANIMS = {
- son:{t:"Chapitre 1 — Émission et perception d’un son",d:"Une onde sonore est une vibration qui se propage : plus la fréquence est élevée, plus le son est aigu.",label:"Fréquence",unit:function(v){return Math.round(100+v*9)+" Hz";}},
- spectres:{t:"Chapitre 2 — Les spectres lumineux",d:"Chaque élément chimique émet des raies à des longueurs d’onde caractéristiques : sa signature lumineuse.",label:"Élément",unit:function(v){return ["Hydrogène","Hélium","Sodium","Mercure"][Math.min(3,Math.floor(v/25))];}},
- melanges:{t:"Chapitre 3 — Corps purs et mélanges",d:"Un corps pur ne contient qu’une espèce chimique ; un mélange en contient plusieurs, en proportions variables.",label:"Proportion de l’espèce B",unit:function(v){return v+" %";}},
- atome:{t:"L’atome et ses constituants",d:"Les électrons occupent des couches autour du noyau : 2 sur la première, 8 sur la deuxième…",label:"Numéro atomique Z",unit:function(v){return "Z = "+(1+Math.round(v/100*17));}},
- stabilite:{t:"Chapitre 5 — Vers une entité plus stable",d:"Un atome tend vers la configuration du gaz noble le plus proche, en perdant ou gagnant des électrons : il devient un ion.",label:"Électrons de valence",unit:function(v){return (1+Math.round(v/100*7))+" e⁻";}},
- mouvement:{t:"Chapitre 6 — Étude du mouvement",d:"Le vecteur vitesse est tangent à la trajectoire ; sa longueur est proportionnelle à la vitesse.",label:"Vitesse",unit:function(v){return Math.round(v/2)+" m/s";}},
- actions:{t:"Chapitre 5 — Actions mécaniques",d:"Une action mécanique est modélisée par une force : point d’application, direction, sens et valeur.",label:"Valeur de la force",unit:function(v){return Math.round(v/2)+" N";}},
- inertie:{t:"L’inertie",d:"Sans frottement, un système isolé garde un mouvement rectiligne uniforme : c’est le principe d’inertie.",label:"Frottements",unit:function(v){return v<5?"nuls":v+" %";}},
- mole:{t:"La quantité de matière (la mole)",d:"Une mole, c’est 6,02 × 10²³ entités : on compte les particules par paquets.",label:"Quantité de matière",unit:function(v){return (v/50).toFixed(1).replace(".",",")+" mol";}},
- transformation:{t:"Transformation chimique",d:"Les atomes se réarrangent : les réactifs disparaissent, les produits apparaissent, les atomes sont conservés.",label:"Avancement",unit:function(v){return v+" %";}}
+ son:{t:"Chapitre 1 — Émission et perception d’un son",d:"Oscillogramme d’un son pur : mesure la période T, puis f = 1/T.",label:"Fréquence",unit:function(v){return Math.round(100+v*9)+" Hz";}},
+ spectres:{t:"Chapitre 2 — Les spectres lumineux",d:"Compare le spectre continu de la lumière blanche aux raies d’émission d’un élément.",label:"Élément",unit:function(v){return ["Hydrogène","Hélium","Sodium","Mercure"][Math.min(3,Math.floor(v/25))];}},
+ melanges:{t:"Chapitre 3 — Corps purs et mélanges",d:"Courbe de fusion : un corps pur présente un palier de température, un mélange non.",label:"Échantillon",unit:function(v){return v<50?"corps pur":"mélange";}},
+ atome:{t:"L’atome et ses constituants",d:"Protons, neutrons, électrons : Z, A et la masse de l’atome.",label:"Numéro atomique Z",unit:function(v){return "Z = "+(1+Math.round(v/100*17));}},
+ stabilite:{t:"Chapitre 5 — Vers une entité plus stable",d:"Règle du duet et de l’octet : perdre ou gagner des électrons pour devenir un ion stable.",label:"Électrons de valence",unit:function(v){return (1+Math.round(v/100*7))+" e⁻";}},
+ mouvement:{t:"Chapitre 6 — Étude du mouvement",d:"Chronophotographie et vecteur vitesse tangent à la trajectoire.",label:"Vitesse",unit:function(v){return Math.round(v/2)+" m/s";}},
+ actions:{t:"Chapitre 5 — Actions mécaniques",d:"Bilan des forces sur une caisse : se compensent-elles ?",label:"Valeur de la force",unit:function(v){return Math.round(v/2)+" N";}},
+ inertie:{t:"L’inertie",d:"Palet sur glace : avec ou sans frottements, que fait la vitesse ?",label:"Frottements",unit:function(v){return v<5?"nuls":v+" %";}},
+ mole:{t:"La quantité de matière (la mole)",d:"Peser pour compter : n = m / M.",label:"Masse pesée",unit:function(v){return Math.round(v*0.9)+" g";}},
+ transformation:{t:"Transformation chimique",d:"Tableau d’avancement : les quantités de matière évoluent, les atomes sont conservés.",label:"Avancement",unit:function(v){return v+" %";}}
 };
 var animKey="son", animT=0, animRunning=false;
 function animParam(){ return +document.getElementById("anim-slider").value; }
@@ -748,67 +748,114 @@ function drawAnim(){
  var c=document.getElementById("anim-canvas"); if(!c) return;
  var x=c.getContext("2d"), W=c.width, H=c.height, v=animParam(), t=animT;
  x.clearRect(0,0,W,H); x.fillStyle="#0b1220"; x.fillRect(0,0,W,H);
- x.strokeStyle="rgba(255,255,255,.12)"; x.lineWidth=1;
- for(var gx=0;gx<W;gx+=46){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke();}
- for(var gy=0;gy<H;gy+=46){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();}
  x.fillStyle="#fff"; x.font="600 20px system-ui";
  function circle(cx,cy,r,col){x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=col;x.fill();}
  function arrow(x1,y1,x2,y2,col){x.strokeStyle=col;x.fillStyle=col;x.lineWidth=4;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();var a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-16*Math.cos(a-.45),y2-16*Math.sin(a-.45));x.lineTo(x2-16*Math.cos(a+.45),y2-16*Math.sin(a+.45));x.closePath();x.fill();}
+ function axes(x0,y0,x1,y1,xl,yl){x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=2;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y0);x.moveTo(x0,y0);x.lineTo(x0,y1);x.stroke();x.fillStyle="#cbd5e1";x.font="16px system-ui";x.fillText(xl,x1-70,y0+26);x.fillText(yl,x0+8,y1+18);x.font="600 20px system-ui";}
  if(animKey==="son"){
-  var f=1+v/12; x.strokeStyle="#5fd4dc"; x.lineWidth=4; x.beginPath();
-  for(var i=0;i<W;i++){var y=H/2+Math.sin(i/38*f-t*4)*90;i?x.lineTo(i,y):x.moveTo(i,y);} x.stroke();
-  x.fillStyle="#fff"; x.fillText("signal sonore — période T = 1/f",28,42);
+  var f=100+v*9, T=1000/f;
+  axes(80,H-70,W-50,60,"temps (ms)","tension");
+  x.strokeStyle="#5fd4dc";x.lineWidth=4;x.beginPath();
+  for(var i=0;i<W-140;i++){var y=H/2-20+Math.sin(i/(W-140)*6.283*(f/220)-t*3)*95;i?x.lineTo(80+i,y):x.moveTo(80+i,y);}x.stroke();
+  var per=(W-140)/(f/220); x.strokeStyle="#ffb224";x.lineWidth=3;
+  x.beginPath();x.moveTo(80,H-105);x.lineTo(80+per,H-105);x.stroke();
+  x.fillStyle="#ffb224";x.fillText("une période T",86,H-115);
+  x.fillStyle="#fff";x.fillText("f = "+f+" Hz   →   T = 1/f = "+T.toFixed(2).replace(".",",")+" ms",80,44);
+  x.fillStyle="#cbd5e1";x.font="17px system-ui";x.fillText(f<300?"son grave":f<700?"son médium":"son aigu",80,74);
  } else if(animKey==="spectres"){
-  var sets=[[410,434,486,656],[447,502,588,668],[589],[405,436,546,579]];
+  var sets=[["Hydrogène",[410,434,486,656]],["Hélium",[447,502,588,668]],["Sodium",[589]],["Mercure",[405,436,546,579]]];
+  var sel=sets[Math.min(3,Math.floor(v/25))];
   var cols=["#8b5cf6","#3b82f6","#22c55e","#eab308","#f97316","#ef4444"];
   var g=x.createLinearGradient(80,0,W-80,0); cols.forEach(function(col,i){g.addColorStop(i/(cols.length-1),col);});
-  x.fillStyle=g; x.fillRect(80,90,W-160,60); x.fillStyle="#fff"; x.fillText("spectre continu de la lumière blanche",80,70);
-  x.fillStyle="#000"; x.fillRect(80,230,W-160,60);
-  sets[Math.min(3,Math.floor(v/25))].forEach(function(lam){var px=80+(lam-380)/(700-380)*(W-160);x.fillStyle="hsl("+((700-lam)*0.85)+",95%,60%)";x.fillRect(px-3,230,6,60);x.fillStyle="#fff";x.font="15px system-ui";x.fillText(lam+" nm",px-24,320);x.font="600 20px system-ui";});
-  x.fillStyle="#fff"; x.fillText("spectre de raies d’émission",80,215);
+  x.fillStyle=g;x.fillRect(80,80,W-160,55);x.fillStyle="#fff";x.fillText("lumière blanche : spectre continu",80,62);
+  x.fillStyle="#000";x.fillRect(80,205,W-160,55);
+  sel[1].forEach(function(lam){var px=80+(lam-380)/320*(W-160);x.fillStyle="hsl("+((700-lam)*0.85)+",95%,60%)";x.fillRect(px-3,205,6,55);x.fillStyle="#fff";x.font="15px system-ui";x.fillText(lam+" nm",px-24,288);x.font="600 20px system-ui";});
+  x.fillStyle="#fff";x.fillText("vapeur de "+sel[0].toLowerCase()+" : spectre de raies — signature de l’élément",80,190);
+  x.fillStyle="#cbd5e1";x.font="17px system-ui";x.fillText("les raies sont aux mêmes longueurs d’onde que les raies noires d’absorption de cet élément",80,335);
  } else if(animKey==="melanges"){
-  for(var i=0;i<90;i++){var px=70+((i*97)%(W-140))+Math.sin(t*2+i)*8, py=60+((i*61)%(H-120))+Math.cos(t*1.7+i)*8;
-   circle(px,py,11,(i%100)<v?"#ffb224":"#5fd4dc");}
-  x.fillStyle="#5fd4dc"; x.fillText("● espèce A",28,42); x.fillStyle="#ffb224"; x.fillText("● espèce B",190,42);
- } else if(animKey==="atome"||animKey==="stabilite"){
-  var Z=animKey==="atome"?1+Math.round(v/100*17):1+Math.round(v/100*7)+(v>50?2:0);
-  var cx=W/2,cy=H/2; circle(cx,cy,30,"#e5484d"); x.fillStyle="#fff"; x.textAlign="center"; x.fillText("noyau",cx,cy+7); x.textAlign="left";
+  axes(90,H-70,W-60,60,"temps","température (°C)");
+  var pur=v<50;
+  x.strokeStyle=pur?"#5fd4dc":"#ffb224";x.lineWidth=4;x.beginPath();
+  for(var i=0;i<=100;i++){var u=i/100,px=90+u*(W-160),temp;
+   if(pur)temp=u<.35?-10+u/.35*10:(u<.65?0:(u-.65)/.35*18);
+   else temp=-10+u*30+Math.sin(u*9)*1.5;
+   var py=H-70-(temp+15)/40*(H-150);i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();
+  x.fillStyle="#fff";x.fillText(pur?"corps pur (eau) : palier de fusion à 0 °C":"mélange (eau salée) : pas de palier, la température varie",90,44);
+  x.strokeStyle="rgba(255,255,255,.35)";x.setLineDash([6,6]);x.beginPath();var y0=H-70-15/40*(H-150);x.moveTo(90,y0);x.lineTo(W-60,y0);x.stroke();x.setLineDash([]);
+  x.fillStyle="#cbd5e1";x.font="16px system-ui";x.fillText("0 °C",40,y0+5);
+ } else if(animKey==="atome"){
+  var Z=1+Math.round(v/100*17), A=Z+Math.round(Z*1.15);
+  var cx=330,cy=H/2; circle(cx,cy,52,"#e5484d");
+  x.fillStyle="#fff";x.textAlign="center";x.font="700 24px system-ui";x.fillText(Z+" p+",cx,cy-4);x.fillText((A-Z)+" n",cx,cy+26);x.textAlign="left";x.font="600 20px system-ui";
   var shells=[2,8,8],left=Z;
-  shells.forEach(function(cap,si){var r=70+si*48;x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
-   var n=Math.min(cap,Math.max(0,left)); left-=n;
-   for(var i=0;i<n;i++){var a=t*(1.4-si*.3)+i/n*6.283;circle(cx+Math.cos(a)*r,cy+Math.sin(a)*r,9,"#5fd4dc");}});
-  x.fillStyle="#fff"; x.fillText(animKey==="atome"?"Z = "+Z+" protons, "+Z+" électrons":"couche externe : viser 8 électrons (octet)",28,42);
+  shells.forEach(function(cap,si){var r=95+si*52;x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
+   var n=Math.min(cap,Math.max(0,left));left-=n;
+   for(var i=0;i<n;i++){var a=t*(1.3-si*.3)+i/n*6.283;circle(cx+Math.cos(a)*r,cy+Math.sin(a)*r,9,"#5fd4dc");}});
+  x.fillStyle="#fff";x.fillText("Z = "+Z+" protons = "+Z+" électrons (atome neutre)",600,150);
+  x.fillText("A = "+A+" nucléons",600,190);
+  x.fillStyle="#cbd5e1";x.font="17px system-ui";
+  x.fillText("masse d’un nucléon ≈ 1,67 × 10⁻²⁷ kg",600,235);
+  x.fillText("masse de l’atome ≈ A × 1,67 × 10⁻²⁷ kg",600,265);
+  x.fillText("les électrons sont ~2000 fois plus légers",600,295);
+ } else if(animKey==="stabilite"){
+  var val=1+Math.round(v/100*7), gain=val>4, charge=gain?-(8-val):val;
+  var cx=300,cy=H/2; circle(cx,cy,40,"#e5484d");x.fillStyle="#fff";x.textAlign="center";x.fillText("noyau",cx,cy+7);x.textAlign="left";
+  [2,val].forEach(function(n,si){var r=80+si*55;x.strokeStyle=si===1&&val===8?"#46a758":"rgba(255,255,255,.35)";x.lineWidth=si===1&&val===8?4:2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
+   for(var i=0;i<n;i++){var a=t*(1.2-si*.3)+i/n*6.283;circle(cx+Math.cos(a)*r,cy+Math.sin(a)*r,9,"#5fd4dc");}});
+  x.fillStyle="#fff";
+  if(val===8)x.fillText("8 électrons de valence : octet complet, déjà stable (gaz noble)",540,170);
+  else if(gain)x.fillText(val+" e⁻ de valence → gagne "+(8-val)+" e⁻ : ion de charge "+charge,540,170);
+  else x.fillText(val+" e⁻ de valence → perd "+val+" e⁻ : ion de charge +"+charge,540,170);
+  x.fillStyle="#cbd5e1";x.font="17px system-ui";x.fillText("objectif : la configuration du gaz noble le plus proche",540,210);
  } else if(animKey==="mouvement"){
-  x.strokeStyle="#5fd4dc";x.lineWidth=3;x.beginPath();
-  for(var i=0;i<=100;i++){var px=60+i/100*(W-120),py=H-70-Math.sin(i/100*Math.PI)*220;i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();
-  var u=(t*(.12+v/500))%1, px=60+u*(W-120), py=H-70-Math.sin(u*Math.PI)*220;
-  var dx=1,dy=-Math.cos(u*Math.PI)*Math.PI*220/(W-120),n=Math.hypot(dx,dy),L=40+v*1.5;
-  circle(px,py,15,"#ffb224"); arrow(px,py,px+dx/n*L,py+dy/n*L,"#e5484d");
-  x.fillStyle="#e5484d";x.fillText("vecteur vitesse",px+18,py-24);
+  x.fillStyle="#1e293b";x.fillRect(0,H-80,W,80);
+  var u=(t*.14*(0.4+v/60))%1;
+  for(var i=0;i<=8;i++){var uu=i/8,px=70+uu*(W-140),py=H-115-Math.sin(uu*Math.PI)*210;
+   circle(px,py,11,"rgba(95,212,220,.45)");}
+  var px=70+u*(W-140),py=H-115-Math.sin(u*Math.PI)*210;
+  var dx=1,dy=-Math.cos(u*Math.PI)*Math.PI*210/(W-140),n=Math.hypot(dx,dy),L=45+v*1.4;
+  circle(px,py,16,"#ffb224");arrow(px,py,px+dx/n*L,py+dy/n*L,"#e5484d");
+  x.fillStyle="#fff";x.fillText("chronophotographie : positions à intervalles de temps égaux",40,44);
+  x.fillStyle="#cbd5e1";x.font="17px system-ui";
+  x.fillText("écart entre positions ∝ vitesse — vecteur vitesse tangent à la trajectoire",40,76);
+  x.fillText("vitesse : "+Math.round(v/2)+" m/s",40,104);
  } else if(animKey==="actions"){
   x.fillStyle="#334155";x.fillRect(0,H-70,W,70);
-  var bx=180+Math.sin(t*.7)*30; x.fillStyle="#b45309";x.fillRect(bx,H-190,150,120);
-  arrow(bx+150,H-130,bx+150+60+v*2.6,H-130,"#e5484d"); x.fillStyle="#e5484d";x.fillText("force de traction",bx+160,H-215);
-  arrow(bx+75,H-130,bx+75,H-40,"#5fd4dc"); x.fillStyle="#5fd4dc";x.fillText("poids",bx+88,H-45);
-  arrow(bx,H-85,bx-40-v,H-85,"#ffb224"); x.fillStyle="#ffb224";x.fillText("frottements",bx-190,H-215);
+  var F=Math.round(v/2), frott=18, net=F-frott;
+  var bx=300+Math.max(-60,Math.min(160,net*2))+Math.sin(t*2)*2;
+  x.fillStyle="#b45309";x.fillRect(bx,H-200,160,130);
+  arrow(bx+160,H-135,bx+160+F*3.2,H-135,"#e5484d");x.fillStyle="#e5484d";x.fillText("traction "+F+" N",bx+170,H-225);
+  arrow(bx,H-90,bx-frott*3.2,H-90,"#ffb224");x.fillStyle="#ffb224";x.fillText("frottements "+frott+" N",bx-235,H-225);
+  arrow(bx+80,H-135,bx+80,H-45,"#5fd4dc");x.fillStyle="#5fd4dc";x.fillText("poids",bx+92,H-50);
+  arrow(bx+80,H-200,bx+80,H-290,"#46a758");x.fillStyle="#46a758";x.fillText("réaction du sol",bx+92,H-285);
+  x.fillStyle="#fff";x.fillText(net>0?"les forces ne se compensent pas → la caisse accélère":net<0?"frottements > traction → elle ralentit / ne démarre pas":"forces compensées → vitesse constante (ou repos)",40,44);
  } else if(animKey==="inertie"){
-  var speed=Math.max(0,1-v/100), px=60+((t*140*speed)%(W-120));
   x.fillStyle="#1e293b";x.fillRect(0,H-90,W,90);
-  circle(px,H-125,34,"#5fd4dc"); x.fillStyle="#0b1220";x.textAlign="center";x.fillText("palet",px,H-118);x.textAlign="left";
-  if(v<5){arrow(px+40,H-125,px+150,H-125,"#46a758");x.fillStyle="#46a758";x.fillText("vitesse constante",px+45,H-165);}
-  else{x.fillStyle="#ffb224";x.fillText("les frottements ralentissent le palet",28,42);}
+  var speed=Math.max(.15,1-v/110), px=70+((t*150*speed)%(W-140));
+  for(var i=0;i<9;i++){var gx=70+i*(W-140)/8;circle(gx,H-125,10,"rgba(95,212,220,.4)");}
+  circle(px,H-125,32,"#5fd4dc");x.fillStyle="#0b1220";x.textAlign="center";x.fillText("palet",px,H-118);x.textAlign="left";
+  x.fillStyle="#fff";x.fillText(v<5?"sans frottement : positions équidistantes, mouvement rectiligne uniforme":"avec frottements : les écarts diminuent, le palet ralentit",40,44);
+  x.fillStyle="#cbd5e1";x.font="17px system-ui";x.fillText("principe d’inertie : sans force (ou forces compensées), la vitesse ne change pas",40,76);
  } else if(animKey==="mole"){
-  var n=Math.round(6+v*1.1);
-  for(var i=0;i<n;i++){var px=60+(i%18)*47,py=80+Math.floor(i/18)*52+Math.sin(t*3+i)*4;circle(px,py,15,"#46a758");}
-  x.fillStyle="#fff";x.fillText("1 mol = 6,02 × 10²³ entités (ici, chaque bille en représente un immense paquet)",28,42);
+  var m=Math.round(v*0.9), M=58.5, n=(m/M);
+  x.fillStyle="#334155";x.fillRect(180,H-110,360,26);x.fillRect(320,H-84,80,60);
+  x.fillStyle="#fff";x.fillText("balance : m = "+m+" g de NaCl",180,H-135);
+  circle(360,H-165,42,"#e2e8f0");x.fillStyle="#0b1220";x.textAlign="center";x.fillText("NaCl",360,H-158);x.textAlign="left";
+  x.fillStyle="#fff";x.fillText("M(NaCl) = 58,5 g/mol",600,140);
+  x.fillText("n = m / M = "+m+" / 58,5 = "+n.toFixed(2).replace(".",",")+" mol",600,185);
+  x.fillStyle="#cbd5e1";x.font="17px system-ui";
+  x.fillText("soit "+n.toFixed(2).replace(".",",")+" × 6,02 × 10²³ entités",600,225);
+  x.fillText("la mole sert à compter les entités par la pesée",600,260);
  } else if(animKey==="transformation"){
-  var p=v/100;
-  function mol(cx,cy,type){if(type===0){circle(cx-18,cy,17,"#e5484d");circle(cx+18,cy,17,"#e5484d");}
-   else{circle(cx,cy,20,"#3b82f6");circle(cx-30,cy+14,12,"#fff");circle(cx+30,cy+14,12,"#fff");}}
-  for(var i=0;i<6;i++){var cx=130+i*135,cy=150+Math.sin(t*2+i)*10;
-   if(i/6<p)mol(cx,cy,1);else mol(cx,cy,0);}
-  x.fillStyle="#fff";x.fillText("2 H₂ + O₂  →  2 H₂O   (les atomes sont conservés)",28,52);
-  x.fillText("réactifs",110,H-50);x.fillText("produits",W-210,H-50);
+  var p=v/100, n0=4;
+  x.fillStyle="#fff";x.fillText("2 H₂ + O₂ → 2 H₂O — tableau d’avancement (mol)",40,46);
+  var rows=[["état","2 H₂","O₂","2 H₂O"],["initial",n0.toFixed(1), (n0/2).toFixed(1),"0"],["en cours",(n0*(1-p)).toFixed(2),((n0/2)*(1-p)).toFixed(2),(n0*p).toFixed(2)],["final","0","0",n0.toFixed(1)]];
+  rows.forEach(function(r,ri){r.forEach(function(cell,ci){
+   x.fillStyle=ri===2?"#164e63":ri===0?"#334155":"#1e293b";
+   x.fillRect(60+ci*190,80+ri*58,180,48);
+   x.fillStyle="#fff";x.font=(ri===0?"700 ":"600 ")+"19px system-ui";x.fillText(cell,80+ci*190,112+ri*58);});});
+  x.font="600 20px system-ui";x.fillStyle="#cbd5e1";
+  x.fillText("les réactifs diminuent, le produit augmente — les atomes H et O sont conservés",40,350);
  }
  document.getElementById("anim-value").textContent=ANIMS[animKey].unit(v);
 }
