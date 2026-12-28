@@ -38,8 +38,8 @@ MAX_ARTICLES = 30
 # Ordre = priorité de classement (du plus spécifique au plus général).
 DOMAINES = [
     ("Médecine", ["medecine", "medical", "sante", "cancer", "vaccin", "virus",
-                  "bacterie", "maladie", "patient", "hopital", "cerveau",
-                  "neurone", "genetique", "adn", "therapie", "antibiotique",
+                  "bacterie", "maladie", "patient", "hopital", "therapie",
+                  "antibiotique", "tumeur", "chirurgie", "clinique",
                   "health", "disease", "clinical", "brain"]),
     ("Mathématiques", ["mathematique", "maths", "geometrie", "algebre",
                        "probabilite", "statistique", "theoreme", "equation",
@@ -68,8 +68,19 @@ def normaliser(texte):
     return " " + texte.lower() + " "
 
 
-def classer(titre, resume=""):
-    texte = normaliser(titre + " " + resume)
+# Titres hors science (flux généralistes type The Conversation) : écartés.
+HORS_SCIENCE = ["politique", "guerre", "conflit", "election", "journalisme",
+                "presse locale", "gouvernement", "president", "ministre",
+                "economie", "bourse", "football", "cinema", "litterature"]
+
+def classer(titre, resume="", lien=""):
+    # Le titre seul décide : les résumés contiennent trop de mots parasites.
+    texte = normaliser(titre)
+    # Indices de rubrique dans l'URL (Futura, Sciences et Avenir...).
+    if "/sante/" in lien:
+        return "Médecine"
+    if "/tech/" in lien:
+        return "Informatique"
     for domaine, mots in DOMAINES:
         if any(mot in texte for mot in mots):
             return domaine
@@ -138,13 +149,16 @@ def lire_flux(source, url):
         generateur = articles_rss(racine, source)
     articles = []
     for titre, lien, date, resume in generateur:
+        if source == "The Conversation" and any(
+                mot in normaliser(titre) for mot in HORS_SCIENCE):
+            continue
         articles.append({
             "titre": titre,
             "lien": lien,
             "date": date.isoformat() if date else None,
             "_tri": date or datetime.min.replace(tzinfo=timezone.utc),
             "source": source,
-            "domaine": classer(titre, resume),
+            "domaine": classer(titre, resume, lien),
         })
         if len(articles) >= MAX_PAR_FLUX:
             break
