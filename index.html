@@ -294,6 +294,13 @@ footer nav button:hover{background:rgba(255,255,255,.12);color:#fff}
   .hero img{height:210px}
   .hero-text{position:static;background:var(--navy);padding:22px 20px 26px}
 }
+details.chap{background:var(--panel,#fff);border:1px solid rgba(0,0,0,.12);border-radius:14px;margin:12px 0;padding:4px 18px}
+details.chap summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:14px 0;list-style:none}
+details.chap summary::-webkit-details-marker{display:none}
+details.chap summary::after{content:"▸";float:right;transition:transform .2s}
+details.chap[open] summary::after{transform:rotate(90deg)}
+details.chap .doc-list{margin-bottom:14px}
+.chap-empty{color:var(--muted,#666);margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -532,7 +539,19 @@ var LEVELS = {
       {t:"TP Chimie — Recherche de quelques ions dans l’eau (difficile)",d:"Version approfondie : identification d’ions.",f:"TP",href:"documents/seconde/tp-ions-difficile.pdf"},
       {t:"TP Physique — Étude du mouvement",d:"Étude expérimentale d’un mouvement.",f:"TP",href:"documents/seconde/tp-mouvement.pdf"}
     ],
-    progression:[]
+    progression:[],
+    chapitres:[
+      {t:"Chapitre 1 — Émission et perception d’un son",cours:[0],tp:[0],ds:[]},
+      {t:"Chapitre 2 — Les spectres lumineux",cours:[1],tp:[1],ds:[]},
+      {t:"Chapitre 3 — Corps purs et mélanges",cours:[2],tp:[2,3,4,5],ds:[]},
+      {t:"L’atome et ses constituants",cours:[3],tp:[],ds:[]},
+      {t:"Chapitre 5 — Vers une entité plus stable",cours:[4],tp:[],ds:[]},
+      {t:"Chapitre 6 — Étude du mouvement",cours:[5],tp:[6],ds:[]},
+      {t:"Chapitre 5 — Actions mécaniques",cours:[6],tp:[],ds:[]},
+      {t:"L’inertie",cours:[7],tp:[],ds:[]},
+      {t:"La quantité de matière (la mole)",cours:[8],tp:[],ds:[]},
+      {t:"Transformation chimique",cours:[9],tp:[],ds:[]}
+    ]
   },
   "ens-sci": {
     num:"1RE · TLE", name:"Enseignement scientifique", full:"Enseignement scientifique — Première & Terminale",
@@ -574,15 +593,17 @@ function toast(msg){
 var currentLevel = null, currentTab = "cours";
 
 function renderLevel(key){
-  currentLevel = key; currentTab = "cours";
+  currentLevel = key; currentTab = LEVELS[key].chapitres ? "chapitres" : "cours";
   var L = LEVELS[key];
   var v = document.getElementById("view-niveau");
   v.innerHTML =
     '<div class="level-hero"><span class="level-num" style="color:#5fd4dc">' + L.num + '</span>' +
     '<h1>' + L.full + '</h1><p>' + L.desc + '</p></div>' +
     '<div class="tabs" role="tablist" aria-label="Rubriques du niveau">' +
-      '<button role="tab" data-tab="cours" aria-selected="true">Cours</button>' +
-      '<button role="tab" data-tab="tp" aria-selected="false">Travaux pratiques</button>' +
+      (L.chapitres
+        ? '<button role="tab" data-tab="chapitres" aria-selected="true">Chapitres</button>'
+        : '<button role="tab" data-tab="cours" aria-selected="true">Cours</button>' +
+          '<button role="tab" data-tab="tp" aria-selected="false">Travaux pratiques</button>') +
       '<button role="tab" data-tab="progression" aria-selected="false">Progression</button>' +
     '</div>' +
     '<div class="searchrow" id="searchrow">' +
@@ -623,6 +644,30 @@ function renderLevelBody(filter){
         '<div class="tl-body"><h3>' + p.t + '</h3><p>' + p.d + '</p></div></div>';
     });
     body.innerHTML = html + (L.progression.length ? "</div></div>" : "</div>");
+    return;
+  }
+
+  if (currentTab === "chapitres"){
+    searchrow.style.display = "flex";
+    var tag2 = document.getElementById("doc-tag");
+    if (tag2){ tag2.textContent = L.chapitres.length + " chapitres — cours, TP et DS"; tag2.className = "tag teal"; }
+    function docHtml(it, kind){
+      return '<div class="doc"><span class="kind' + (kind === "tp" ? " tp" : "") + '">' + it.f + '</span>' +
+        '<div><h3>' + it.t + '</h3><p>' + it.d + '</p></div>' +
+        '<a class="open" href="' + it.href + '" target="_blank" rel="noopener">Ouvrir le PDF ↗</a></div>';
+    }
+    var out = "";
+    L.chapitres.forEach(function(ch){
+      var docs = [];
+      ch.cours.forEach(function(i){ docs.push(docHtml(L.cours[i], "cours")); });
+      ch.tp.forEach(function(i){ docs.push(docHtml(L.tp[i], "tp")); });
+      (ch.ds || []).forEach(function(it){ docs.push(docHtml(it, "ds")); });
+      if (q && (ch.t.toLowerCase().indexOf(q) === -1) && docs.join("").toLowerCase().indexOf(q) === -1) return;
+      out += '<details class="chap"' + (q ? " open" : "") + '><summary>' + ch.t + '</summary>' +
+        (docs.length ? '<div class="doc-list">' + docs.join("") + '</div>' : '<p class="chap-empty">Documents à venir.</p>') +
+        '</details>';
+    });
+    body.innerHTML = out || '<div class="empty">Aucun chapitre ne correspond à « ' + filter + ' ».</div>';
     return;
   }
 
