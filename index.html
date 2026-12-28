@@ -304,6 +304,32 @@ details.chap .doc-list{margin-bottom:14px}
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;z-index:999;background:#0b1220;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px">
+  <div style="max-width:380px;width:100%;text-align:center">
+    <h1 style="margin:0 0 8px">EmBonne</h1>
+    <p style="color:#cbd5e1;margin:0 0 24px">Physique-Chimie · Lycée Monge<br>Entre le code donné en classe pour accéder au site.</p>
+    <input id="gate-code" type="password" inputmode="decimal" autocomplete="off" placeholder="Code d’accès" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid #334155;background:#111c30;color:#fff;font-size:18px;text-align:center;box-sizing:border-box">
+    <button id="gate-btn" style="width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#5fd4dc;color:#06202a;font-size:17px;font-weight:700;cursor:pointer">Entrer</button>
+    <p id="gate-err" style="color:#fda4af;min-height:22px;margin:12px 0 0"></p>
+  </div>
+</div>
+<script>
+(function(){
+ var H="0c1294cb5a2b07a0e328260d046fd6a80e2af4676f3e68fd7bb8ce1626817e38";
+ function unlock(){var g=document.getElementById("gate");if(g)g.remove();}
+ if(sessionStorage.getItem("embonne-ok")==="1"){unlock();return;}
+ async function check(){
+  var v=document.getElementById("gate-code").value.trim().replace(".",",");
+  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
+  var hex=[...new Uint8Array(buf)].map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+  if(hex===H){sessionStorage.setItem("embonne-ok","1");unlock();}
+  else{document.getElementById("gate-err").textContent="Code incorrect, réessaie.";}
+ }
+ document.getElementById("gate-btn").addEventListener("click",check);
+ document.getElementById("gate-code").addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+ document.getElementById("gate-code").focus();
+})();
+</script>
 
 <header>
   <div class="spectrum" aria-hidden="true"></div>
