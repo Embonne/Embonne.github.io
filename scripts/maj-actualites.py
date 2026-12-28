@@ -25,8 +25,6 @@ FLUX = [
             "?pid=3748&wid=g_9cac7691_a0b2_4e18_850e_0aeff2541696"),
     ("ESA", "https://www.esa.int/rssfeed/TopNews"),
     ("NASA", "https://www.nasa.gov/feed/"),
-    ("Pour la Science", "https://www.pourlascience.fr/rss.xml"),
-    ("Sciences et Avenir", "https://www.sciencesetavenir.fr/rss.xml"),
     ("Futura Sciences", "https://www.futura-sciences.com/rss/actualites.xml"),
     ("The Conversation", "https://theconversation.com/fr/articles.atom"),
 ]
