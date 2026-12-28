@@ -17,7 +17,7 @@
   --radius:16px;
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#0a1524;--surface:#12233c;--surface2:#182d4a;--ink:#eaf2f8;--muted:#a7bccd;
+  :root{--bg:#1b2c44;--surface:#12233c;--surface2:#182d4a;--ink:#eaf2f8;--muted:#a7bccd;
   --line:#2a425f;--navy:#081426;--teal:#3ec6cf;--teal-soft:#123a42;--copper:#f0935c;
   --copper-soft:#3d2a1e;--shadow:0 10px 30px rgba(0,0,0,.35);}
 }
@@ -262,7 +262,7 @@ a.card{text-decoration:none}
 }
 .checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .checklist li{display:flex;gap:12px;font-size:.95rem}
-.checklist li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal-soft);
+.checklist li::before{content:"•";flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal-soft);
   color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
 @media (max-width:760px){.featured{grid-template-columns:1fr}}
 
@@ -304,6 +304,10 @@ details.chap .doc-list{margin-bottom:14px}
 .chap summary{color:#0b1220 !important}
 [data-quiz]{background:#0b1220 !important;color:#5fd4dc !important;border:2px solid #5fd4dc !important;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:1rem}
 [data-quiz]:hover{background:#5fd4dc !important;color:#06202a !important}
+.chap.physique{border-left:6px solid #2b7bbb !important}.chap.chimie{border-left:6px solid #e07b39 !important}.disc-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:800;color:#fff;vertical-align:middle;margin-right:6px}.disc-badge.physique{background:#2b7bbb}.disc-badge.chimie{background:#e07b39}
+#quiz-choices button{color:#0b1220 !important;background:#eef4fa !important;border:2px solid #b8cbdd !important;border-radius:12px;padding:12px 14px;text-align:left;font-weight:600;cursor:pointer}
+#quiz-choices button:hover{border-color:#2b7bbb !important}
+.filters button{cursor:pointer}
 </style>
 </head>
 <body>
@@ -387,12 +391,6 @@ details.chap .doc-list{margin-bottom:14px}
     </ul>
   </div>
 
-  <div style="margin-top:44px">
-    <div class="section-head"><h2>Par niveau</h2></div>
-    <p class="lede">Chaque rubrique regroupe les cours, les TP et la progression de l’année. Choisis ta classe :</p>
-    <div class="grid levels" id="level-cards"></div>
-  </div>
-
   <div class="two-col">
     <div class="panel">
       <h3>Accès rapide</h3>
@@ -470,11 +468,11 @@ details.chap .doc-list{margin-bottom:14px}
     </article>
     <article class="card" data-theme="chimie">
       <span class="domain-badge chimie">Chimie</span>
-      <h3>Que contient vraiment l’« arôme vanille » ?</h3>
-      <p class="summary">Derrière l’odeur de vanille se cache une molécule vedette, la vanilline (C₈H₈O₃) : c’est exactement la même espèce chimique qu’elle soit extraite de la gousse ou produite par synthèse. La différence est ailleurs : la gousse naturelle contient des centaines d’autres composés aromatiques qui enrichissent le parfum, là où la vanilline pure ne donne qu’une seule note.</p>
-      <div class="inclass"><strong>En classe :</strong> corps purs et mélanges, extraction ou synthèse d’une espèce chimique — une molécule « naturelle » et la même molécule « de synthèse » sont-elles différentes ?</div>
-      <p class="meta"><span>Source : Pour la Science</span><span>26 décembre 2026</span></p>
-      <a class="read-btn" href="https://www.pourlascience.fr/sr/science-gastronomie/que-contient-vraiment-l-arome-vanille-29913.php" target="_blank" rel="noopener">Lire l’article ↗</a>
+      <h3>Une molécule pensée contre le VIH devient un candidat-médicament contre les maladies de l'intestin</h3>
+      <p class="summary">La chimiste Florence Mahuteau-Betzer (CNRS, Institut Curie) a reçu la médaille de l'innovation 2026 du CNRS pour l'obefazimod : une molécule d'abord synthétisée pour bloquer le VIH, qui s'est révélée capable de stimuler un micro-ARN régulateur de l'inflammation. Elle est aujourd'hui en développement contre la rectocolite hémorragique, maladie inflammatoire chronique de l'intestin.</p>
+      <div class="inclass"><strong>En classe :</strong> synthèse et espèces chimiques — comment une même molécule peut-elle avoir deux effets biologiques différents selon la cible qu'elle rencontre ?</div>
+      <p class="meta"><span>Source : CNRS</span><span>17 décembre 2026</span></p>
+      <a class="read-btn" href="https://www.cnrs.fr/fr/presse/medaille-de-linnovation-2026-le-cnrs-recompense-quatre-chercheuses-et-chercheurs-engages" target="_blank" rel="noopener">Lire l'article ↗</a>
     </article>
     <article class="card" data-theme="informatique">
       <span class="domain-badge informatique">Informatique</span>
@@ -701,7 +699,6 @@ function renderLevel(key){
         ? '<button role="tab" data-tab="chapitres" aria-selected="true">Chapitres</button>'
         : '<button role="tab" data-tab="cours" aria-selected="true">Cours</button>' +
           '<button role="tab" data-tab="tp" aria-selected="false">Travaux pratiques</button>') +
-      '<button role="tab" data-tab="progression" aria-selected="false">Progression</button>' +
     '</div>' +
     '<div class="searchrow" id="searchrow">' +
       '<input type="search" id="doc-search" placeholder="Rechercher un chapitre, un TP…" aria-label="Rechercher dans la rubrique">' +
@@ -760,7 +757,7 @@ function renderLevelBody(filter){
       ch.tp.forEach(function(i){ docs.push(docHtml(L.tp[i], "tp")); });
       (ch.ds || []).forEach(function(it){ docs.push(docHtml(it, "ds")); });
       if (q && (ch.t.toLowerCase().indexOf(q) === -1) && docs.join("").toLowerCase().indexOf(q) === -1) return;
-      out += '<details class="chap"' + (q ? " open" : "") + '><summary>' + ch.t + '</summary>' +
+      var num=parseInt((ch.t.match(/Chapitre (\d+)/)||[])[1]||0,10); var disc=[3,4,5,9,10].indexOf(num)>=0?'chimie':'physique'; out += '<details class="chap '+disc+'"' + (q ? " open" : "") + '><summary><span class="disc-badge '+disc+'">'+(disc==='chimie'?'Chimie':'Physique')+'</span> ' + ch.t + '</summary>' +
         '<p style="margin:0 0 12px"><button class="open" data-quiz="' + ch.t.replace(/"/g, "&quot;") + '">Quiz du chapitre (6 questions)</button></p>' +
         (docs.length ? '<div class="doc-list">' + docs.join("") + '</div>' : '<p class="chap-empty">Documents à venir.</p>') +
         '</details>';
@@ -1058,6 +1055,13 @@ var QUIZ={"Chapitre 1 — Émission et perception d’un son": [["Un son de fré
  document.getElementById("quiz-close").addEventListener("click",close);
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close();});
 })();
+</script>
+<script>
+document.querySelectorAll("[data-filter]").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+ var f=b.getAttribute("data-filter");
+ document.querySelectorAll("#actu-grid .card").forEach(function(c){c.style.display=(f==="tout"||c.getAttribute("data-theme")===f)?"":"none";});
+});});
 </script>
 </body>
 </html>
