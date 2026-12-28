@@ -1,6 +1,55 @@
 {
-  "mis_a_jour": "2026-12-27T16:24:43.452055+00:00",
+  "mis_a_jour": "2026-12-28T06:05:53.773430+00:00",
   "articles": [
+    {
+      "titre": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
+      "lien": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
+      "date": "2026-12-28T05:05:00+00:00",
+      "source": "NASA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Counting Down to 2027: Four",
+      "lien": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four/",
+      "date": "2026-12-28T05:01:00+00:00",
+      "source": "NASA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Vaccin sur mesure, tumeur qui disparaît sans chirurgie… Les progrès réalisés en 2026 pourraient marquer un tournant dans notre manière de combattre le cancer",
+      "lien": "https://www.futura-sciences.com/sante/actualites/cancer-vaccin-mesure-tumeur-disparait-chirurgie-progres-realises-2026-pourraient-marquer-tournant-notre-maniere-combattre-cancer-140332/#xtor%3DRSS-8",
+      "date": "2026-12-28T04:30:00+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "La peur peut nous faire accepter des décisions politiques que nous aurions refusées en temps normal : voici pourquoi",
+      "lien": "https://www.futura-sciences.com/sante/actualites/psychologie-peur-peut-nous-faire-accepter-decisions-politiques-nous-aurions-refusees-temps-normal-voici-140007/#xtor%3DRSS-8",
+      "date": "2026-12-27T20:00:00+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Rétrospective 2026 : les robots humanoïdes ont fait des progrès spectaculaires, mais le véritable saut reste à venir",
+      "lien": "https://www.futura-sciences.com/tech/actualites/robot-retrospective-2026-robots-humanoides-ont-fait-progres-spectaculaires-mais-veritable-saut-reste-venir-140095/#xtor%3DRSS-8",
+      "date": "2026-12-27T19:01:35+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Informatique"
+    },
+    {
+      "titre": "Dans la Silicon Valley, les sorcières s'invitent dans la course à l'intelligence artificielle",
+      "lien": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-silicon-valley-sorcieres-invitent-course-intelligence-artificielle-140548/#xtor%3DRSS-8",
+      "date": "2026-12-27T18:00:00+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Informatique"
+    },
+    {
+      "titre": "Le décollage d'Artemis II a creusé un « trou » de 5 000 km dans la haute atmosphère : de quoi perturber le GPS",
+      "lien": "https://www.futura-sciences.com/sciences/actualites/artemis-iii-decollage-artemis-ii-creuse-trou-5-000-km-haute-atmosphere-perturber-gps-k8p9-140453/#xtor%3DRSS-8",
+      "date": "2026-12-27T17:00:00+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Physique"
+    },
     {
       "titre": "Rétrospective 2026 : l'IA monte en puissance, mais l'année 2027 pourrait tout changer",
       "lien": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-retrospective-2026-ia-monte-puissance-mais-annee-2027-pourrait-tout-changer-140142/#xtor%3DRSS-8",
@@ -9,31 +58,10 @@
       "domaine": "Informatique"
     },
     {
-      "titre": "Ces cités que l’on croyait perdues : l’incroyable épave grecque et ses milliers d’amphores figées sous la mer depuis 2 400 ans",
-      "lien": "https://www.futura-sciences.com/sciences/actualites/archeologie-ces-cites-on-croyait-perdues-incroyable-epave-grecque-milliers-amphores-figees-sous-mer-depuis-2-400-ans-137652/#xtor%3DRSS-8",
-      "date": "2026-12-27T13:07:12+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Sciences"
-    },
-    {
       "titre": "L’Unesco lance un inventaire génétique inédit de la biodiversité marine",
       "lien": "https://www.sciencesetavenir.fr/nature-environnement/l-unesco-lance-un-inventaire-inedit-de-la-biodiversite-marine-grace-a-l-adn-environnemental_196953?xtor=RSS-15",
       "date": "2026-12-27T13:00:00+00:00",
       "source": "Sciences et Avenir",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Les carnets de Jean-Claude Heudin : comment les IA apprennent-elles à décoder nos émotions sans en éprouver ?",
-      "lien": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-carnets-jean-claude-heudin-ia-apprennent-elles-decoder-nos-emotions-eprouver-140486/#xtor%3DRSS-8",
-      "date": "2026-12-27T11:30:00+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Mathématiques"
-    },
-    {
-      "titre": "Combien de temps met une tête de Lego avalée à ressortir ? Six soignants ont fait le test sur eux-mêmes",
-      "lien": "https://www.futura-sciences.com/sante/actualites/sante-temps-met-tete-lego-avalee-ressortir-six-soignants-ont-fait-test-eux-memes-prf21-140168/#xtor%3DRSS-8",
-      "date": "2026-12-27T10:26:42+00:00",
-      "source": "Futura Sciences",
       "domaine": "Médecine"
     },
     {
@@ -55,20 +83,6 @@
       "lien": "https://www.sciencesetavenir.fr/sante/quand-les-ia-lisent-l-avenir-dans-notre-sommeil_196958?xtor=RSS-16",
       "date": "2026-12-27T09:00:00+00:00",
       "source": "Sciences et Avenir",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Maladie de Céline Dion : un traitement CAR-T unique a rendu leur mobilité à deux patients, selon la Mayo Clinic",
-      "lien": "https://www.futura-sciences.com/sante/actualites/medicaments-maladie-celine-dion-traitement-car-t-unique-rendu-leur-mobilite-deux-patients-selon-mayo-clinic-k8p9-140450/#xtor%3DRSS-8",
-      "date": "2026-12-27T09:00:00+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Cancer : prise chaque jour, la vitamine D réduirait de 12 % le risque d'en mourir, mais pas en dose mensuelle",
-      "lien": "https://www.futura-sciences.com/sante/actualites/vitamines-cancer-prise-chaque-jour-vitamine-d-reduirait-12-risque-mourir-mais-pas-dose-mensuelle-g6r7-140481/#xtor%3DRSS-8",
-      "date": "2026-12-27T08:00:00+00:00",
-      "source": "Futura Sciences",
       "domaine": "Médecine"
     },
     {
@@ -177,17 +191,10 @@
       "domaine": "Physique"
     },
     {
-      "titre": "APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays",
-      "lien": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
-      "date": "2026-12-24T05:05:00+00:00",
-      "source": "NASA",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
-      "lien": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
-      "date": "2026-12-23T22:42:08+00:00",
-      "source": "NASA",
+      "titre": "Watch live: Italy expands IRIDE constellation",
+      "lien": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/watch-live-italy-expands-iride-constellation",
+      "date": "2026-12-23T15:15:00+00:00",
+      "source": "ESA",
       "domaine": "Physique"
     },
     {
@@ -203,13 +210,6 @@
       "date": "2026-12-23T06:23:02+00:00",
       "source": "Pour la Science",
       "domaine": "Médecine"
-    },
-    {
-      "titre": "Extended Hera mission will go to unknown asteroid",
-      "lien": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
-      "date": "2026-12-22T09:59:14+00:00",
-      "source": "ESA",
-      "domaine": "Physique"
     }
   ]
 }
