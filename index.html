@@ -753,6 +753,7 @@ function renderLevelBody(filter){
       (ch.ds || []).forEach(function(it){ docs.push(docHtml(it, "ds")); });
       if (q && (ch.t.toLowerCase().indexOf(q) === -1) && docs.join("").toLowerCase().indexOf(q) === -1) return;
       out += '<details class="chap"' + (q ? " open" : "") + '><summary>' + ch.t + '</summary>' +
+        '<p style="margin:0 0 12px"><button class="open" data-quiz="' + ch.t.replace(/"/g, "&quot;") + '">Quiz du chapitre (6 questions)</button></p>' +
         (docs.length ? '<div class="doc-list">' + docs.join("") + '</div>' : '<p class="chap-empty">Documents à venir.</p>') +
         '</details>';
     });
@@ -959,6 +960,70 @@ show((location.hash || "#accueil").replace("#", "") || "accueil");
   box.hidden=false;box.style.display="flex";document.body.style.overflow="hidden";
  });
  document.getElementById("pdf-close").addEventListener("click",close);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close();});
+})();
+</script>
+<div id="quiz-box" hidden style="position:fixed;inset:0;z-index:997;background:rgba(5,10,20,.94);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box">
+  <div style="background:#fff;color:#0b1220;max-width:640px;width:100%;border-radius:18px;padding:26px;max-height:92vh;overflow:auto">
+    <div style="display:flex;gap:10px;align-items:center"><strong id="quiz-title" style="flex:1"></strong>
+    <span id="quiz-score" style="font-weight:700"></span>
+    <button id="quiz-close" style="padding:8px 12px;border:0;border-radius:10px;background:#e2e8f0;font-weight:700;cursor:pointer">Fermer ✕</button></div>
+    <p id="quiz-progress" style="color:#64748b;margin:14px 0 6px"></p>
+    <h3 id="quiz-q" style="margin:0 0 16px"></h3>
+    <div id="quiz-choices" style="display:flex;flex-direction:column;gap:10px"></div>
+    <p id="quiz-feedback" style="min-height:26px;font-weight:600;margin:16px 0"></p>
+    <button id="quiz-next" hidden style="padding:12px 18px;border:0;border-radius:12px;background:#0b1220;color:#fff;font-weight:700;cursor:pointer">Question suivante</button>
+  </div>
+</div>
+<script>
+var QUIZ={"Chapitre 1 — Émission et perception d’un son": [["Un son de fréquence 440 Hz a pour période…", ["2,27 ms", "440 ms", "0,44 s"], 0, "T = 1/f = 1/440 ≈ 2,27 ms."], ["Plus la fréquence est élevée, plus le son est…", ["grave", "aigu", "fort"], 1, "La hauteur du son dépend de la fréquence."], ["La vitesse du son dans l’air vaut environ…", ["340 m/s", "3,00×10⁸ m/s", "1500 m/s"], 0, "Environ 340 m/s dans l’air, 1500 m/s dans l’eau."], ["Le niveau d’intensité sonore se mesure en…", ["hertz", "décibels", "watts"], 1, "En décibels (dB), avec un sonomètre."], ["Un son de 10 Hz est…", ["un ultrason", "un infrason", "audible"], 1, "En dessous de 20 Hz : infrasons, inaudibles."], ["Un son pur correspond à un signal…", ["carré", "sinusoïdal", "aléatoire"], 1, "Un son pur est sinusoïdal ; un son complexe est périodique non sinusoïdal."]], "Chapitre 2 — Les spectres lumineux": [["Le spectre d’émission d’un gaz chaud est…", ["continu", "de raies", "d’absorption"], 1, "Des raies colorées sur fond noir."], ["Les raies d’un élément sont…", ["identiques pour tous", "sa signature", "aléatoires"], 1, "Chaque élément a ses longueurs d’onde caractéristiques."], ["Un corps chaud émet un spectre…", ["continu", "de raies", "invisible"], 0, "Spectre continu, d’autant plus riche vers le bleu que c’est chaud."], ["La lumière violette a une longueur d’onde…", ["plus grande que le rouge", "plus petite que le rouge", "égale"], 1, "Environ 400 nm contre 700 nm pour le rouge."], ["Le spectre d’une étoile permet de connaître…", ["sa masse", "sa composition chimique", "son âge"], 1, "Les raies d’absorption révèlent les éléments présents."], ["Un prisme décompose la lumière car l’indice du verre dépend…", ["de la température", "de la longueur d’onde", "de l’intensité"], 1, "C’est la dispersion : n dépend de λ."]], "Chapitre 3 — Corps purs et mélanges": [["Lors de la fusion d’un corps pur, la température…", ["augmente", "reste constante", "diminue"], 1, "Palier de température pendant le changement d’état."], ["La chromatographie (CCM) permet de…", ["séparer les constituants d’un mélange", "mesurer une masse", "chauffer"], 0, "Les espèces migrent différemment sur la plaque."], ["Un mélange homogène est…", ["visible à l’œil nu en plusieurs phases", "uniforme à l’œil nu", "toujours liquide"], 1, "Une seule phase visible, comme l’eau salée."], ["La masse volumique se calcule par…", ["ρ = m × V", "ρ = m / V", "ρ = V / m"], 1, "Masse divisée par volume."], ["Pour séparer l’eau et le sel dissous, on peut…", ["filtrer", "évaporer l’eau", "décanter"], 1, "La filtration ne retient pas le sel dissous."], ["Un corps pur est constitué…", ["d’une seule espèce chimique", "de plusieurs espèces", "uniquement d’atomes"], 0, "Une seule espèce chimique."]], "Chapitre 4 — L’atome et ses constituants": [["Le numéro atomique Z est le nombre de…", ["neutrons", "protons", "nucléons"], 1, "Z protons, et autant d’électrons dans l’atome neutre."], ["Le nombre de masse A est le nombre de…", ["électrons", "protons", "nucléons"], 2, "Protons + neutrons."], ["La charge d’un électron est…", ["positive", "négative", "nulle"], 1, "Charge élémentaire négative, −e."], ["La première couche électronique (K) contient au maximum…", ["2 électrons", "8 électrons", "18 électrons"], 0, "2 sur K, 8 sur L."], ["La masse d’un atome est concentrée dans…", ["les électrons", "le noyau", "le vide"], 1, "Les nucléons sont ~2000 fois plus lourds que l’électron."], ["Deux isotopes ont même Z mais…", ["même A", "un nombre de neutrons différent", "des charges différentes"], 1, "Même élément, masses différentes."]], "Chapitre 5 — Vers une entité plus stable": [["La règle de l’octet vise…", ["2 électrons de valence", "8 électrons de valence", "18 électrons"], 1, "8 électrons sur la couche externe (2 pour les très petits atomes : duet)."], ["L’atome de sodium (1 e⁻ de valence) devient…", ["Na⁻", "Na⁺", "Na²⁺"], 1, "Il perd 1 électron : ion Na⁺."], ["L’atome de chlore (7 e⁻ de valence) devient…", ["Cl⁻", "Cl⁺", "Cl⁷⁺"], 0, "Il gagne 1 électron : ion Cl⁻."], ["Une liaison covalente est…", ["un transfert d’électron", "une mise en commun d’électrons", "une attraction entre ions"], 1, "Deux atomes partagent un doublet d’électrons."], ["Les gaz nobles sont stables car…", ["ils sont lourds", "leur couche externe est complète", "ils sont rares"], 1, "Duet ou octet déjà complet."], ["Dans un schéma de Lewis, un doublet non liant est…", ["partagé entre deux atomes", "porté par un seul atome", "un électron seul"], 1, "Il appartient à un seul atome."]], "Chapitre 6 — Étude du mouvement": [["Décrire un mouvement nécessite de préciser…", ["la masse", "le référentiel", "la température"], 1, "Le mouvement est relatif au référentiel choisi."], ["Le vecteur vitesse est toujours…", ["vertical", "tangent à la trajectoire", "horizontal"], 1, "Tangent à la trajectoire, dans le sens du mouvement."], ["Une trajectoire rectiligne est…", ["un cercle", "une droite", "une courbe quelconque"], 1, "Les positions sont alignées."], ["La vitesse moyenne se calcule par…", ["v = d × Δt", "v = d / Δt", "v = Δt / d"], 1, "Distance parcourue divisée par la durée."], ["Sur une chronophotographie, si les écarts augmentent, le mouvement est…", ["ralenti", "accéléré", "uniforme"], 1, "La distance parcourue par intervalle augmente."], ["Un passager assis dans un train en marche est immobile…", ["dans tous les référentiels", "dans le référentiel du train", "jamais"], 1, "Immobile par rapport au train, en mouvement par rapport au sol."]], "Chapitre 7 — Actions mécaniques": [["Une action mécanique est modélisée par…", ["une masse", "une force", "une vitesse"], 1, "Point d’application, direction, sens, valeur."], ["Le poids d’un objet de masse m vaut…", ["P = m / g", "P = m × g", "P = g / m"], 1, "P = m·g, vertical vers le bas."], ["L’attraction gravitationnelle est une action…", ["de contact", "à distance", "répartie"], 1, "Elle s’exerce sans contact."], ["Si A exerce une force sur B, alors B…", ["n’exerce rien", "exerce une force opposée sur A", "exerce la même force"], 1, "Principe des actions réciproques."], ["L’unité d’une force est…", ["le joule", "le newton", "le pascal"], 1, "Le newton (N), mesuré au dynamomètre."], ["Une force peut modifier…", ["la masse", "le mouvement ou déformer", "la composition chimique"], 1, "Mettre en mouvement, modifier la trajectoire, déformer."]], "Chapitre 8 — L’inertie": [["Sans force, un objet en mouvement…", ["s’arrête", "garde une vitesse constante en ligne droite", "accélère"], 1, "Principe d’inertie : mouvement rectiligne uniforme."], ["Des forces qui se compensent équivalent à…", ["une force double", "aucune force", "un arrêt immédiat"], 1, "Même effet que l’absence de force."], ["Si la vitesse d’un objet change, alors…", ["les forces se compensent", "les forces ne se compensent pas", "il n’y a aucune force"], 1, "Contraposée du principe d’inertie."], ["Un palet sur glace sans frottement a un mouvement…", ["circulaire", "rectiligne uniforme", "ralenti"], 1, "Positions équidistantes sur la chronophotographie."], ["Le principe d’inertie s’applique dans un référentiel…", ["quelconque", "galiléen", "en rotation rapide"], 1, "Référentiel galiléen, comme le référentiel terrestre en première approximation."], ["Un objet immobile soumis à des forces compensées…", ["se met en mouvement", "reste immobile", "tombe"], 1, "Sa vitesse (nulle) ne change pas."]], "Chapitre 9 — La quantité de matière (la mole)": [["Une mole contient…", ["6,02×10²³ entités", "1000 entités", "12 entités"], 0, "C’est la constante d’Avogadro."], ["La quantité de matière se calcule par…", ["n = m × M", "n = m / M", "n = M / m"], 1, "Masse divisée par masse molaire."], ["La masse molaire de l’eau H₂O vaut…", ["10 g/mol", "18 g/mol", "20 g/mol"], 1, "2×1 + 16 = 18 g/mol."], ["La concentration en quantité de matière est…", ["C = n × V", "C = n / V", "C = V / n"], 1, "En mol/L."], ["12 g de carbone 12 correspondent à…", ["12 mol", "1 mol", "0,5 mol"], 1, "C’est la définition historique de la mole."], ["Diluer une solution, c’est…", ["ajouter du soluté", "ajouter du solvant", "évaporer"], 1, "La quantité de soluté ne change pas, le volume augmente."]], "Chapitre 10 — Transformation chimique": [["Dans une transformation chimique, les espèces qui disparaissent sont…", ["les produits", "les réactifs", "les spectateurs"], 1, "Réactifs → produits."], ["Lors d’une transformation chimique, il y a conservation…", ["des molécules", "des atomes", "des volumes"], 1, "Les atomes se réarrangent, ils sont conservés."], ["Les coefficients dans une équation de réaction servent à…", ["décorer", "équilibrer les atomes", "indiquer la température"], 1, "Même nombre d’atomes de chaque élément des deux côtés."], ["La fusion de la glace est une transformation…", ["chimique", "physique", "nucléaire"], 1, "Même espèce chimique, seul l’état change."], ["Un ion spectateur…", ["réagit", "est présent sans réagir", "disparaît"], 1, "Il n’apparaît pas dans l’équation de réaction simplifiée."], ["L’état final est atteint quand…", ["tout a disparu", "au moins un réactif est épuisé", "la température baisse"], 1, "Le réactif limitant est consommé."]]};
+(function(){
+ var box=document.getElementById("quiz-box"),qs=[],idx=0,score=0,answered=false;
+ function show(){
+  answered=false;
+  document.getElementById("quiz-progress").textContent="Question "+(idx+1)+" / "+qs.length;
+  document.getElementById("quiz-score").textContent="Score : "+score+" / "+qs.length;
+  document.getElementById("quiz-q").textContent=qs[idx][0];
+  document.getElementById("quiz-feedback").textContent="";
+  document.getElementById("quiz-next").hidden=true;
+  var c=document.getElementById("quiz-choices");c.innerHTML="";
+  qs[idx][1].forEach(function(choice,i){
+   var b=document.createElement("button");b.textContent=choice;
+   b.style.cssText="text-align:left;padding:13px 15px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;font-size:16px;cursor:pointer";
+   b.addEventListener("click",function(){
+    if(answered)return;answered=true;
+    var good=i===qs[idx][2];
+    if(good)score++;
+    [...c.children].forEach(function(x,j){
+     x.style.borderColor=j===qs[idx][2]?"#16a34a":(j===i?"#dc2626":"#cbd5e1");
+     x.style.background=j===qs[idx][2]?"#dcfce7":(j===i?"#fee2e2":"#fff");
+    });
+    document.getElementById("quiz-feedback").textContent=(good?"✓ Bonne réponse ! ":"✗ Pas tout à fait. ")+qs[idx][3];
+    document.getElementById("quiz-score").textContent="Score : "+score+" / "+qs.length;
+    var n=document.getElementById("quiz-next");n.hidden=false;
+    n.textContent=idx+1<qs.length?"Question suivante":"Voir le résultat";
+   });
+   c.appendChild(b);
+  });
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-quiz]");if(!b)return;
+  var title=b.getAttribute("data-quiz");qs=QUIZ[title]||[];idx=0;score=0;
+  document.getElementById("quiz-title").textContent="Quiz — "+title;
+  box.hidden=false;box.style.display="flex";document.body.style.overflow="hidden";show();
+ });
+ document.getElementById("quiz-next").addEventListener("click",function(){
+  if(idx+1<qs.length){idx++;show();}
+  else{
+   document.getElementById("quiz-progress").textContent="Quiz terminé";
+   document.getElementById("quiz-q").textContent="Ton score : "+score+" / "+qs.length+(score===qs.length?" — sans faute, bravo !":score>=4?" — bien joué !":" — relis le cours et réessaie !");
+   document.getElementById("quiz-choices").innerHTML="";
+   document.getElementById("quiz-feedback").textContent="";
+   this.hidden=true;
+  }
+ });
+ function close(){box.hidden=true;box.style.display="none";document.body.style.overflow="";}
+ document.getElementById("quiz-close").addEventListener("click",close);
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close();});
 })();
 </script>
