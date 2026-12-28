@@ -324,7 +324,6 @@ details.chap .doc-list{margin-bottom:14px}
       <button data-nav="accueil">Accueil</button>
       <button data-nav="seconde">Seconde</button>
       <button data-nav="ens-sci">Ens. scientifique</button>
-      <button data-nav="animations">Animations</button>
       <button data-nav="liens">Liens utiles</button>
       <button data-nav="actualites" class="actu">Actualité scientifique</button>
     </nav>
@@ -380,22 +379,6 @@ details.chap .doc-list{margin-bottom:14px}
 <section class="view" id="view-niveau"></section>
 
 <!-- ================= LIENS UTILES ================= -->
-<section class="view" id="view-animations">
-  <div class="level-hero"><span class="level-num" style="color:#5fd4dc">SECONDE</span>
-  <h1>Animations</h1><p>Une animation par chapitre, pour visualiser le principe avant ou après le cours. Le curseur règle le paramètre principal.</p></div>
-  <div class="tabs" id="anim-tabs" role="tablist" aria-label="Choisir une animation"></div>
-  <div class="panel">
-    <h3 id="anim-title"></h3>
-    <p id="anim-desc" style="color:var(--muted)"></p>
-    <canvas id="anim-canvas" width="920" height="400" style="width:100%;height:auto;background:#0b1220;border-radius:14px"></canvas>
-    <div style="display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap">
-      <label id="anim-label" for="anim-slider" style="font-weight:700"></label>
-      <input type="range" id="anim-slider" min="0" max="100" value="40" style="flex:1;min-width:180px">
-      <span id="anim-value"></span>
-    </div>
-  </div>
-</section>
-
 <section class="view" id="view-liens">
   <div class="section-head"><h2>Liens utiles</h2></div>
   <p class="lede">Des ressources choisies pour travailler en autonomie : simulations et programmes officiels.</p>
@@ -620,16 +603,16 @@ var LEVELS = {
     ],
     progression:[{"w": "Semaine 1 — 01/09 - 06/09", "t": "Présentation (30 min)", "d": "présentation (30 min) + cours son (1 h 30)", "now": false}, {"w": "Semaine 2 — 07/09 - 13/09", "t": "Exos sons (1 h)", "d": "TP : TP vitesse son/décibel · exos sons (1 h) + cours spectre (1 h)", "now": false}, {"w": "Semaine 3 — 14/09 - 20/09", "t": "Cours exos spectres (2 h)", "d": "TP : TP Spectres · cours exos spectres (2 h)", "now": false}, {"w": "Semaine 4 — 21/09 - 28/09", "t": "Cours corps pur et mélange (1 h)", "d": "cours corps pur et mélange (1 h) + exos spectres (1 h) + QCM sons/spectres", "now": false}, {"w": "Semaine 5 — 28/09 - 04/10", "t": "Cours corps purs et mélanges (1 h)", "d": "TP : TP masse volumique / Curie · cours corps purs et mélanges (1 h) + DS sons/spectre (1 h)", "now": false}, {"w": "Semaine 6 — 05/10 - 11/10", "t": "Exos corps purs (1 h 30)", "d": "TP : TP CCM colorants/médocs · exos corps purs (1 h 30) + cours atomes (30 min) + QCM corps purs", "now": false}, {"w": "Semaine 7 — 12/10 - 18/10", "t": "Cours atome (1 h)", "d": "cours atome (1 h) + DS corps purs et mélange (1 h)", "now": false}, {"w": "Semaine 10 — 02/11 - 08/11", "t": "Cours / exos atomes (2 h)", "d": "TP : TP identification ions (eaux) · cours / exos atomes (2 h)", "now": false}, {"w": "Semaine 11 — 09/11 - 15/11", "t": "Cours (30 min)", "d": "TP : cours entités plus stables · cours (30 min) + exos entités plus stables (1 h 30)", "now": false}, {"w": "Semaine 12 — 16/11 - 22/11", "t": "Cours mvt (1 h)", "d": "cours mvt (1 h) + exos entités stables (1 h) + QCM atomes/entités stables", "now": false}, {"w": "Semaine 13 — 23/11 - 29/11", "t": "Cours/exos description mvt (1 h)", "d": "TP : cours mouvement · cours/exos description mvt (1 h) + DS atomes/entités stables (1 h)", "now": false}, {"w": "Semaine 14 — 30/11 - 06/12", "t": "Cours exos mvt (2 h)", "d": "TP : TP description mouvement pyméca/python · cours exos mvt (2 h)", "now": false}, {"w": "Semaine 15 — 07/12 - 13/12", "t": "Cours actions méca (2 h)", "d": "cours actions méca (2 h) + QCM mouvement", "now": false}, {"w": "Semaine 16 — 14/12 - 20/12", "t": "Cours inertie (1 h)", "d": "TP : TP Détermination de g · cours inertie (1 h) + méthodologie (1h)", "now": false}, {"w": "Semaine 19 — 04/01 - 10/01", "t": "Ds méca", "d": "TP : TP goutte KMnO4 (inertie) · DS méca + cours la mole", "now": true}, {"w": "Semaine 20 — 11/01 - 17/01", "t": "Cours  la mole (1 h)", "d": "cours  la mole (1 h) + QCM la mole + cours/exos la mole", "now": false}, {"w": "Semaine 21 — 18/01 - 24/01", "t": "Exos la mole (1 h)", "d": "TP : TP cours activité mole · exos la mole (1 h) + cours transformation chimique (1h)", "now": false}, {"w": "Semaine 22 — 25/01 - 31/01", "t": "Cours/exos transformation chimique (2 h)", "d": "TP : TP bouteille magique · cours/exos transformation chimique (2 h)+QCM mole/Transfo chimique", "now": false}, {"w": "Semaine 23 — 01/02 - 07/02", "t": "Exos transfo chimique (2 h)", "d": "exos transfo chimique (2 h)", "now": false}, {"w": "Semaine 24 — 08/02 - 14/02", "t": "Ds mole/transfo chimique", "d": "TP : TP réactif limitant (CuSO4 + NaOH) · DS mole/transfo chimique + cours réfraction (1h)", "now": false}, {"w": "Semaine 27 — 01/03 - 07/03", "t": "Exos réfraction (2h)", "d": "TP : TP réfraction · exos réfraction (2h)", "now": false}, {"w": "Semaine 28 — 08/03 - 14/03", "t": "Cours lentilles (1 h)", "d": "cours lentilles (1 h) + exos lentilles(1h) + QCM réfraction/lentilles", "now": false}, {"w": "Semaine 29 — 15/03 - 21/03", "t": "Cours solutions aqueuses (2 h)", "d": "TP : TP activité/cours lentilles (banc optique) · cours solutions aqueuses (2 h)", "now": false}, {"w": "Semaine 30 — 22/03 - 28/03", "t": "Cours/exos solutions aqueuses (1 h)", "d": "TP : TP dissolution (bouillie bordelaise) · cours/exos solutions aqueuses (1 h) + DS réfraction/lentilles (1 h)", "now": false}, {"w": "Semaine 31 — 29/03 - 04/04", "t": "Exos solutions aqueuses (2 h)", "d": "exos solutions aqueuses (2 h)", "now": false}, {"w": "Semaine 32 — 05/04 - 11/04", "t": "Cours d'électricité (2 h)", "d": "TP : TP dilution KMnO4 · cours d'électricité (2 h) + QCM (solutions aqueuses)", "now": false}, {"w": "Semaine 35 — 26/04 - 02/05", "t": "Cours/exos électricité (1 h)", "d": "TP : TP lois fondamentales d'électricité · cours/exos électricité (1 h) + DS (solutions aqueuses 1 h)", "now": false}, {"w": "Semaine 36 — 03/05 - 09/05", "t": "Cours/exos électricité (2 h)", "d": "cours/exos électricité (2 h)", "now": false}, {"w": "Semaine 37 — 10/05 - 16/05", "t": "Cours exos transfo physique (2 h)", "d": "TP : TP thermistance · cours exos transfo physique (2 h) + QCM électricité/transfo physique", "now": false}, {"w": "Semaine 38 — 17/05 - 23/05", "t": "Exos transfo physique (1 h)", "d": "TP : TP calorimétrie ou thermistance · exos transfo physique (1 h) + DS électricité + transfo physique (1 h)", "now": false}, {"w": "Semaine 39 — 24/05 - 30/05", "t": "Cours nucléaire (2 h)", "d": "cours nucléaire (2 h)", "now": false}, {"w": "Semaine 40 — 31/05 - 06/06", "t": "Élèves au tableau (mini grand oral 5 min)", "d": "TP : exos nucléaire · élèves au tableau (mini grand oral 5 min)", "now": false}, {"w": "Semaine 41 — 07/06 - 13/06", "t": "Élèves au tableau (mini grand oral 5 min)", "d": "TP : élèves au tableau (mini grand oral 5 min) · élèves au tableau (mini grand oral 5 min)", "now": false}],
     chapitres:[
-      {t:"Chapitre 1 — Émission et perception d’un son",cours:[0],tp:[0],ds:[],anim:"son"},
-      {t:"Chapitre 2 — Les spectres lumineux",cours:[1],tp:[1],ds:[],anim:"spectres"},
-      {t:"Chapitre 3 — Corps purs et mélanges",cours:[2],tp:[2,3,4,5],ds:[],anim:"melanges"},
-      {t:"Chapitre 4 — L’atome et ses constituants",cours:[3],tp:[],ds:[],anim:"atome"},
-      {t:"Chapitre 5 — Vers une entité plus stable",cours:[4],tp:[],ds:[],anim:"stabilite"},
-      {t:"Chapitre 6 — Étude du mouvement",cours:[5],tp:[6],ds:[],anim:"mouvement"},
-      {t:"Chapitre 7 — Actions mécaniques",cours:[6],tp:[],ds:[],anim:"actions"},
-      {t:"Chapitre 8 — L’inertie",cours:[7],tp:[],ds:[],anim:"inertie"},
-      {t:"Chapitre 9 — La quantité de matière (la mole)",cours:[8],tp:[],ds:[],anim:"mole"},
-      {t:"Chapitre 10 — Transformation chimique",cours:[9],tp:[],ds:[],anim:"transformation"}
+      {t:"Chapitre 1 — Émission et perception d’un son",cours:[0],tp:[0],ds:[]},
+      {t:"Chapitre 2 — Les spectres lumineux",cours:[1],tp:[1],ds:[]},
+      {t:"Chapitre 3 — Corps purs et mélanges",cours:[2],tp:[2,3,4,5],ds:[]},
+      {t:"Chapitre 4 — L’atome et ses constituants",cours:[3],tp:[],ds:[]},
+      {t:"Chapitre 5 — Vers une entité plus stable",cours:[4],tp:[],ds:[]},
+      {t:"Chapitre 6 — Étude du mouvement",cours:[5],tp:[6],ds:[]},
+      {t:"Chapitre 7 — Actions mécaniques",cours:[6],tp:[],ds:[]},
+      {t:"Chapitre 8 — L’inertie",cours:[7],tp:[],ds:[]},
+      {t:"Chapitre 9 — La quantité de matière (la mole)",cours:[8],tp:[],ds:[]},
+      {t:"Chapitre 10 — Transformation chimique",cours:[9],tp:[],ds:[]}
     ]
   },
   "ens-sci": {
@@ -743,7 +726,6 @@ function renderLevelBody(filter){
       (ch.ds || []).forEach(function(it){ docs.push(docHtml(it, "ds")); });
       if (q && (ch.t.toLowerCase().indexOf(q) === -1) && docs.join("").toLowerCase().indexOf(q) === -1) return;
       out += '<details class="chap"' + (q ? " open" : "") + '><summary>' + ch.t + '</summary>' +
-        (ch.anim ? '<p style="margin:0 0 12px"><button class="open" data-anim="' + ch.anim + '">▶ Voir l’animation du chapitre</button></p>' : '') +
         (docs.length ? '<div class="doc-list">' + docs.join("") + '</div>' : '<p class="chap-empty">Documents à venir.</p>') +
         '</details>';
     });
@@ -786,164 +768,6 @@ function renderLevelBody(filter){
 }
 
 
-/* ---------- animations par chapitre ---------- */
-var ANIMS = {
- son:{t:"Chapitre 1 — Émission et perception d’un son",d:"Oscillogramme d’un son pur : mesure la période T, puis f = 1/T.",label:"Fréquence",unit:function(v){return Math.round(100+v*9)+" Hz";}},
- spectres:{t:"Chapitre 2 — Les spectres lumineux",d:"Compare le spectre continu de la lumière blanche aux raies d’émission d’un élément.",label:"Élément",unit:function(v){return ["Hydrogène","Hélium","Sodium","Mercure"][Math.min(3,Math.floor(v/25))];}},
- melanges:{t:"Chapitre 3 — Corps purs et mélanges",d:"Courbe de fusion : un corps pur présente un palier de température, un mélange non.",label:"Échantillon",unit:function(v){return v<50?"corps pur":"mélange";}},
- atome:{t:"Chapitre 4 — L’atome et ses constituants",d:"Protons, neutrons, électrons : Z, A et la masse de l’atome.",label:"Numéro atomique Z",unit:function(v){return "Z = "+(1+Math.round(v/100*17));}},
- stabilite:{t:"Chapitre 5 — Vers une entité plus stable",d:"Règle du duet et de l’octet : perdre ou gagner des électrons pour devenir un ion stable.",label:"Électrons de valence",unit:function(v){return (1+Math.round(v/100*7))+" e⁻";}},
- mouvement:{t:"Chapitre 6 — Étude du mouvement",d:"Chronophotographie et vecteur vitesse tangent à la trajectoire.",label:"Vitesse",unit:function(v){return Math.round(v/2)+" m/s";}},
- actions:{t:"Chapitre 7 — Actions mécaniques",d:"Bilan des forces sur une caisse : se compensent-elles ?",label:"Valeur de la force",unit:function(v){return Math.round(v/2)+" N";}},
- inertie:{t:"Chapitre 8 — L’inertie",d:"Palet sur glace : avec ou sans frottements, que fait la vitesse ?",label:"Frottements",unit:function(v){return v<5?"nuls":v+" %";}},
- mole:{t:"Chapitre 9 — La quantité de matière (la mole)",d:"Peser pour compter : n = m / M.",label:"Masse pesée",unit:function(v){return Math.round(v*0.9)+" g";}},
- transformation:{t:"Chapitre 10 — Transformation chimique",d:"Tableau d’avancement : les quantités de matière évoluent, les atomes sont conservés.",label:"Avancement",unit:function(v){return v+" %";}}
-};
-var animKey="son", animT=0, animRunning=false;
-function animParam(){ return +document.getElementById("anim-slider").value; }
-function drawAnim(){
- var c=document.getElementById("anim-canvas"); if(!c) return;
- var x=c.getContext("2d"), W=c.width, H=c.height, v=animParam(), t=animT;
- x.clearRect(0,0,W,H); x.fillStyle="#0b1220"; x.fillRect(0,0,W,H);
- x.fillStyle="#fff"; x.font="600 20px system-ui";
- function circle(cx,cy,r,col){x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=col;x.fill();}
- function arrow(x1,y1,x2,y2,col){x.strokeStyle=col;x.fillStyle=col;x.lineWidth=4;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();var a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-16*Math.cos(a-.45),y2-16*Math.sin(a-.45));x.lineTo(x2-16*Math.cos(a+.45),y2-16*Math.sin(a+.45));x.closePath();x.fill();}
- function axes(x0,y0,x1,y1,xl,yl){x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=2;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y0);x.moveTo(x0,y0);x.lineTo(x0,y1);x.stroke();x.fillStyle="#cbd5e1";x.font="16px system-ui";x.fillText(xl,x1-70,y0+26);x.fillText(yl,x0+8,y1+18);x.font="600 20px system-ui";}
- if(animKey==="son"){
-  var f=100+v*9, T=1000/f;
-  axes(80,H-70,W-50,60,"temps (ms)","tension");
-  x.strokeStyle="#5fd4dc";x.lineWidth=4;x.beginPath();
-  for(var i=0;i<W-140;i++){var y=H/2-20+Math.sin(i/(W-140)*6.283*(f/220)-t*3)*95;i?x.lineTo(80+i,y):x.moveTo(80+i,y);}x.stroke();
-  var per=(W-140)/(f/220); x.strokeStyle="#ffb224";x.lineWidth=3;
-  x.beginPath();x.moveTo(80,H-105);x.lineTo(80+per,H-105);x.stroke();
-  x.fillStyle="#ffb224";x.fillText("une période T",86,H-115);
-  x.fillStyle="#fff";x.fillText("f = "+f+" Hz   →   T = 1/f = "+T.toFixed(2).replace(".",",")+" ms",80,44);
-  x.fillStyle="#cbd5e1";x.font="17px system-ui";x.fillText(f<300?"son grave":f<700?"son médium":"son aigu",80,74);
- } else if(animKey==="spectres"){
-  var sets=[["Hydrogène",[410,434,486,656]],["Hélium",[447,502,588,668]],["Sodium",[589]],["Mercure",[405,436,546,579]]];
-  var sel=sets[Math.min(3,Math.floor(v/25))];
-  var cols=["#8b5cf6","#3b82f6","#22c55e","#eab308","#f97316","#ef4444"];
-  var g=x.createLinearGradient(80,0,W-80,0); cols.forEach(function(col,i){g.addColorStop(i/(cols.length-1),col);});
-  x.fillStyle=g;x.fillRect(80,80,W-160,55);x.fillStyle="#fff";x.fillText("lumière blanche : spectre continu",80,62);
-  x.fillStyle="#000";x.fillRect(80,205,W-160,55);
-  sel[1].forEach(function(lam){var px=80+(lam-380)/320*(W-160);x.fillStyle="hsl("+((700-lam)*0.85)+",95%,60%)";x.fillRect(px-3,205,6,55);x.fillStyle="#fff";x.font="15px system-ui";x.fillText(lam+" nm",px-24,288);x.font="600 20px system-ui";});
-  x.fillStyle="#fff";x.fillText("vapeur de "+sel[0].toLowerCase()+" : spectre de raies — signature de l’élément",80,190);
-  x.fillStyle="#cbd5e1";x.font="17px system-ui";x.fillText("les raies sont aux mêmes longueurs d’onde que les raies noires d’absorption de cet élément",80,335);
- } else if(animKey==="melanges"){
-  axes(90,H-70,W-60,60,"temps","température (°C)");
-  var pur=v<50;
-  x.strokeStyle=pur?"#5fd4dc":"#ffb224";x.lineWidth=4;x.beginPath();
-  for(var i=0;i<=100;i++){var u=i/100,px=90+u*(W-160),temp;
-   if(pur)temp=u<.35?-10+u/.35*10:(u<.65?0:(u-.65)/.35*18);
-   else temp=-10+u*30+Math.sin(u*9)*1.5;
-   var py=H-70-(temp+15)/40*(H-150);i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();
-  x.fillStyle="#fff";x.fillText(pur?"corps pur (eau) : palier de fusion à 0 °C":"mélange (eau salée) : pas de palier, la température varie",90,44);
-  x.strokeStyle="rgba(255,255,255,.35)";x.setLineDash([6,6]);x.beginPath();var y0=H-70-15/40*(H-150);x.moveTo(90,y0);x.lineTo(W-60,y0);x.stroke();x.setLineDash([]);
-  x.fillStyle="#cbd5e1";x.font="16px system-ui";x.fillText("0 °C",40,y0+5);
- } else if(animKey==="atome"){
-  var Z=1+Math.round(v/100*17), A=Z+Math.round(Z*1.15);
-  var cx=330,cy=H/2; circle(cx,cy,52,"#e5484d");
-  x.fillStyle="#fff";x.textAlign="center";x.font="700 24px system-ui";x.fillText(Z+" p+",cx,cy-4);x.fillText((A-Z)+" n",cx,cy+26);x.textAlign="left";x.font="600 20px system-ui";
-  var shells=[2,8,8],left=Z;
-  shells.forEach(function(cap,si){var r=95+si*52;x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
-   var n=Math.min(cap,Math.max(0,left));left-=n;
-   for(var i=0;i<n;i++){var a=t*(1.3-si*.3)+i/n*6.283;circle(cx+Math.cos(a)*r,cy+Math.sin(a)*r,9,"#5fd4dc");}});
-  x.fillStyle="#fff";x.fillText("Z = "+Z+" protons = "+Z+" électrons (atome neutre)",600,150);
-  x.fillText("A = "+A+" nucléons",600,190);
-  x.fillStyle="#cbd5e1";x.font="17px system-ui";
-  x.fillText("masse d’un nucléon ≈ 1,67 × 10⁻²⁷ kg",600,235);
-  x.fillText("masse de l’atome ≈ A × 1,67 × 10⁻²⁷ kg",600,265);
-  x.fillText("les électrons sont ~2000 fois plus légers",600,295);
- } else if(animKey==="stabilite"){
-  var val=1+Math.round(v/100*7), gain=val>4, charge=gain?-(8-val):val;
-  var cx=300,cy=H/2; circle(cx,cy,40,"#e5484d");x.fillStyle="#fff";x.textAlign="center";x.fillText("noyau",cx,cy+7);x.textAlign="left";
-  [2,val].forEach(function(n,si){var r=80+si*55;x.strokeStyle=si===1&&val===8?"#46a758":"rgba(255,255,255,.35)";x.lineWidth=si===1&&val===8?4:2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
-   for(var i=0;i<n;i++){var a=t*(1.2-si*.3)+i/n*6.283;circle(cx+Math.cos(a)*r,cy+Math.sin(a)*r,9,"#5fd4dc");}});
-  x.fillStyle="#fff";
-  if(val===8)x.fillText("8 électrons de valence : octet complet, déjà stable (gaz noble)",540,170);
-  else if(gain)x.fillText(val+" e⁻ de valence → gagne "+(8-val)+" e⁻ : ion de charge "+charge,540,170);
-  else x.fillText(val+" e⁻ de valence → perd "+val+" e⁻ : ion de charge +"+charge,540,170);
-  x.fillStyle="#cbd5e1";x.font="17px system-ui";x.fillText("objectif : la configuration du gaz noble le plus proche",540,210);
- } else if(animKey==="mouvement"){
-  x.fillStyle="#1e293b";x.fillRect(0,H-80,W,80);
-  var u=(t*.14*(0.4+v/60))%1;
-  for(var i=0;i<=8;i++){var uu=i/8,px=70+uu*(W-140),py=H-115-Math.sin(uu*Math.PI)*210;
-   circle(px,py,11,"rgba(95,212,220,.45)");}
-  var px=70+u*(W-140),py=H-115-Math.sin(u*Math.PI)*210;
-  var dx=1,dy=-Math.cos(u*Math.PI)*Math.PI*210/(W-140),n=Math.hypot(dx,dy),L=45+v*1.4;
-  circle(px,py,16,"#ffb224");arrow(px,py,px+dx/n*L,py+dy/n*L,"#e5484d");
-  x.fillStyle="#fff";x.fillText("chronophotographie : positions à intervalles de temps égaux",40,44);
-  x.fillStyle="#cbd5e1";x.font="17px system-ui";
-  x.fillText("écart entre positions ∝ vitesse — vecteur vitesse tangent à la trajectoire",40,76);
-  x.fillText("vitesse : "+Math.round(v/2)+" m/s",40,104);
- } else if(animKey==="actions"){
-  x.fillStyle="#334155";x.fillRect(0,H-70,W,70);
-  var F=Math.round(v/2), frott=18, net=F-frott;
-  var bx=300+Math.max(-60,Math.min(160,net*2))+Math.sin(t*2)*2;
-  x.fillStyle="#b45309";x.fillRect(bx,H-200,160,130);
-  arrow(bx+160,H-135,bx+160+F*3.2,H-135,"#e5484d");x.fillStyle="#e5484d";x.fillText("traction "+F+" N",bx+170,H-225);
-  arrow(bx,H-90,bx-frott*3.2,H-90,"#ffb224");x.fillStyle="#ffb224";x.fillText("frottements "+frott+" N",bx-235,H-225);
-  arrow(bx+80,H-135,bx+80,H-45,"#5fd4dc");x.fillStyle="#5fd4dc";x.fillText("poids",bx+92,H-50);
-  arrow(bx+80,H-200,bx+80,H-290,"#46a758");x.fillStyle="#46a758";x.fillText("réaction du sol",bx+92,H-285);
-  x.fillStyle="#fff";x.fillText(net>0?"les forces ne se compensent pas → la caisse accélère":net<0?"frottements > traction → elle ralentit / ne démarre pas":"forces compensées → vitesse constante (ou repos)",40,44);
- } else if(animKey==="inertie"){
-  x.fillStyle="#1e293b";x.fillRect(0,H-90,W,90);
-  var speed=Math.max(.15,1-v/110), px=70+((t*150*speed)%(W-140));
-  for(var i=0;i<9;i++){var gx=70+i*(W-140)/8;circle(gx,H-125,10,"rgba(95,212,220,.4)");}
-  circle(px,H-125,32,"#5fd4dc");x.fillStyle="#0b1220";x.textAlign="center";x.fillText("palet",px,H-118);x.textAlign="left";
-  x.fillStyle="#fff";x.fillText(v<5?"sans frottement : positions équidistantes, mouvement rectiligne uniforme":"avec frottements : les écarts diminuent, le palet ralentit",40,44);
-  x.fillStyle="#cbd5e1";x.font="17px system-ui";x.fillText("principe d’inertie : sans force (ou forces compensées), la vitesse ne change pas",40,76);
- } else if(animKey==="mole"){
-  var m=Math.round(v*0.9), M=58.5, n=(m/M);
-  x.fillStyle="#334155";x.fillRect(180,H-110,360,26);x.fillRect(320,H-84,80,60);
-  x.fillStyle="#fff";x.fillText("balance : m = "+m+" g de NaCl",180,H-135);
-  circle(360,H-165,42,"#e2e8f0");x.fillStyle="#0b1220";x.textAlign="center";x.fillText("NaCl",360,H-158);x.textAlign="left";
-  x.fillStyle="#fff";x.fillText("M(NaCl) = 58,5 g/mol",600,140);
-  x.fillText("n = m / M = "+m+" / 58,5 = "+n.toFixed(2).replace(".",",")+" mol",600,185);
-  x.fillStyle="#cbd5e1";x.font="17px system-ui";
-  x.fillText("soit "+n.toFixed(2).replace(".",",")+" × 6,02 × 10²³ entités",600,225);
-  x.fillText("la mole sert à compter les entités par la pesée",600,260);
- } else if(animKey==="transformation"){
-  var p=v/100, n0=4;
-  x.fillStyle="#fff";x.fillText("2 H₂ + O₂ → 2 H₂O — tableau d’avancement (mol)",40,46);
-  var rows=[["état","2 H₂","O₂","2 H₂O"],["initial",n0.toFixed(1), (n0/2).toFixed(1),"0"],["en cours",(n0*(1-p)).toFixed(2),((n0/2)*(1-p)).toFixed(2),(n0*p).toFixed(2)],["final","0","0",n0.toFixed(1)]];
-  rows.forEach(function(r,ri){r.forEach(function(cell,ci){
-   x.fillStyle=ri===2?"#164e63":ri===0?"#334155":"#1e293b";
-   x.fillRect(60+ci*190,80+ri*58,180,48);
-   x.fillStyle="#fff";x.font=(ri===0?"700 ":"600 ")+"19px system-ui";x.fillText(cell,80+ci*190,112+ri*58);});});
-  x.font="600 20px system-ui";x.fillStyle="#cbd5e1";
-  x.fillText("les réactifs diminuent, le produit augmente — les atomes H et O sont conservés",40,350);
- }
- document.getElementById("anim-value").textContent=ANIMS[animKey].unit(v);
-}
-function animLoop(){ if(!document.getElementById("view-animations").classList.contains("active")){animRunning=false;return;}
- animT+=0.016; drawAnim(); requestAnimationFrame(animLoop); }
-function selectAnim(key){
- animKey=key; var A=ANIMS[key];
- document.getElementById("anim-title").textContent=A.t;
- document.getElementById("anim-desc").textContent=A.d;
- document.getElementById("anim-label").textContent=A.label;
- document.querySelectorAll("#anim-tabs button").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-anim")===key?"true":"false");});
- if(!animRunning){animRunning=true;requestAnimationFrame(animLoop);} else drawAnim();
-}
-(function(){
- var tabs=document.getElementById("anim-tabs");
- Object.keys(ANIMS).forEach(function(key){
-  var b=document.createElement("button"); b.setAttribute("role","tab"); b.setAttribute("data-anim",key);
-  b.textContent=ANIMS[key].t.split("—")[1]||ANIMS[key].t;
-  b.addEventListener("click",function(){selectAnim(key);}); tabs.appendChild(b);
- });
- document.getElementById("anim-slider").addEventListener("input",drawAnim);
- document.addEventListener("click",function(e){
-  var b=e.target.closest("[data-anim]");
-  if(b && b.closest("#view-niveau")){ show("animations"); selectAnim(b.getAttribute("data-anim")); }
- });
-})();
-
-document.addEventListener("click",function(e){var b=e.target.closest("[data-filter]");if(!b)return;
- document.querySelectorAll("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
- var f=b.getAttribute("data-filter");
- document.querySelectorAll("[data-theme]").forEach(function(card){card.style.display=(f==="tout"||card.getAttribute("data-theme")===f)?"":"none";});});
 /* ---------- navigation ---------- */
 function show(view){
   document.querySelectorAll(".view").forEach(function(s){ s.classList.remove("active"); });
