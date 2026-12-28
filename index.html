@@ -353,9 +353,9 @@ details.chap .doc-list{margin-bottom:14px}
     </div>
     <p style="margin:0 0 8px"><strong>À la rentrée — semaine du 4 au 10 janvier (Seconde)</strong></p>
     <ul class="checklist" style="margin:0">
-      <li>TP goutte KMnO₄ (inertie)</li>
-      <li>DS de mécanique</li>
-      <li>Début du chapitre La quantité de matière (la mole)</li>
+      <li>TP : principe d’inertie</li>
+      <li>DS : Chapitre Décrire un mouvement et Actions mécaniques</li>
+      <li>Début du chapitre sur la quantité de matière</li>
     </ul>
   </div>
 
@@ -601,13 +601,13 @@ var LEVELS = {
       {t:"Chapitre 1 — Émission et perception d’un son",d:"Production d’un son, propagation, fréquence et perception.",f:"PDF",href:"documents/seconde/cours-emission-reception-son.pdf"},
       {t:"Chapitre 2 — Les spectres lumineux",d:"Spectres d’émission et d’absorption, identification d’espèces chimiques.",f:"PDF",href:"documents/seconde/cours-spectre.pdf"},
       {t:"Chapitre 3 — Corps purs et mélanges",d:"Composition d’un système chimique, mélanges homogènes et hétérogènes.",f:"PDF",href:"documents/seconde/cours-corps-purs-melanges.pdf"},
-      {t:"L’atome et ses constituants",d:"Structure de l’atome, noyau, électrons et élément chimique.",f:"PDF",href:"documents/seconde/cours-atome.pdf"},
+      {t:"Chapitre 4 — L’atome et ses constituants",d:"Structure de l’atome, noyau, électrons et élément chimique.",f:"PDF",href:"documents/seconde/cours-atome.pdf"},
       {t:"Chapitre 5 — Vers une entité plus stable",d:"Configurations électroniques et stabilité des entités chimiques.",f:"PDF",href:"documents/seconde/cours-entite-plus-stable.pdf"},
       {t:"Chapitre 6 — Étude du mouvement",d:"Trajectoire, vitesse et description du mouvement d’un système.",f:"PDF",href:"documents/seconde/cours-mouvement.pdf"},
-      {t:"Chapitre 5 — Actions mécaniques",d:"Forces, interactions et modélisation des actions mécaniques.",f:"PDF",href:"documents/seconde/cours-actions-mecaniques.pdf"},
-      {t:"L’inertie",d:"Principe d’inertie et effets des forces sur le mouvement.",f:"PDF",href:"documents/seconde/cours-inertie.pdf"},
-      {t:"La quantité de matière (la mole)",d:"Quantité de matière, masse molaire et nombre d’Avogadro.",f:"PDF",href:"documents/seconde/cours-la-mole.pdf"},
-      {t:"Transformation chimique",d:"Réactifs, produits et équation de réaction.",f:"PDF",href:"documents/seconde/cours-transformation-chimique.pdf"}
+      {t:"Chapitre 7 — Actions mécaniques",d:"Forces, interactions et modélisation des actions mécaniques.",f:"PDF",href:"documents/seconde/cours-actions-mecaniques.pdf"},
+      {t:"Chapitre 8 — L’inertie",d:"Principe d’inertie et effets des forces sur le mouvement.",f:"PDF",href:"documents/seconde/cours-inertie.pdf"},
+      {t:"Chapitre 9 — La quantité de matière (la mole)",d:"Quantité de matière, masse molaire et nombre d’Avogadro.",f:"PDF",href:"documents/seconde/cours-la-mole.pdf"},
+      {t:"Chapitre 10 — Transformation chimique",d:"Réactifs, produits et équation de réaction.",f:"PDF",href:"documents/seconde/cours-transformation-chimique.pdf"}
     ],
     tp:[
       {t:"TP Physique — Mesure de la vitesse de propagation du son et niveau sonore",d:"Émission et réception d’un son : mesures et exploitation.",f:"TP",href:"documents/seconde/tp-son.pdf"},
@@ -623,13 +623,13 @@ var LEVELS = {
       {t:"Chapitre 1 — Émission et perception d’un son",cours:[0],tp:[0],ds:[],anim:"son"},
       {t:"Chapitre 2 — Les spectres lumineux",cours:[1],tp:[1],ds:[],anim:"spectres"},
       {t:"Chapitre 3 — Corps purs et mélanges",cours:[2],tp:[2,3,4,5],ds:[],anim:"melanges"},
-      {t:"L’atome et ses constituants",cours:[3],tp:[],ds:[],anim:"atome"},
+      {t:"Chapitre 4 — L’atome et ses constituants",cours:[3],tp:[],ds:[],anim:"atome"},
       {t:"Chapitre 5 — Vers une entité plus stable",cours:[4],tp:[],ds:[],anim:"stabilite"},
       {t:"Chapitre 6 — Étude du mouvement",cours:[5],tp:[6],ds:[],anim:"mouvement"},
-      {t:"Chapitre 5 — Actions mécaniques",cours:[6],tp:[],ds:[],anim:"actions"},
-      {t:"L’inertie",cours:[7],tp:[],ds:[],anim:"inertie"},
-      {t:"La quantité de matière (la mole)",cours:[8],tp:[],ds:[],anim:"mole"},
-      {t:"Transformation chimique",cours:[9],tp:[],ds:[],anim:"transformation"}
+      {t:"Chapitre 7 — Actions mécaniques",cours:[6],tp:[],ds:[],anim:"actions"},
+      {t:"Chapitre 8 — L’inertie",cours:[7],tp:[],ds:[],anim:"inertie"},
+      {t:"Chapitre 9 — La quantité de matière (la mole)",cours:[8],tp:[],ds:[],anim:"mole"},
+      {t:"Chapitre 10 — Transformation chimique",cours:[9],tp:[],ds:[],anim:"transformation"}
     ]
   },
   "ens-sci": {
@@ -791,13 +791,13 @@ var ANIMS = {
  son:{t:"Chapitre 1 — Émission et perception d’un son",d:"Oscillogramme d’un son pur : mesure la période T, puis f = 1/T.",label:"Fréquence",unit:function(v){return Math.round(100+v*9)+" Hz";}},
  spectres:{t:"Chapitre 2 — Les spectres lumineux",d:"Compare le spectre continu de la lumière blanche aux raies d’émission d’un élément.",label:"Élément",unit:function(v){return ["Hydrogène","Hélium","Sodium","Mercure"][Math.min(3,Math.floor(v/25))];}},
  melanges:{t:"Chapitre 3 — Corps purs et mélanges",d:"Courbe de fusion : un corps pur présente un palier de température, un mélange non.",label:"Échantillon",unit:function(v){return v<50?"corps pur":"mélange";}},
- atome:{t:"L’atome et ses constituants",d:"Protons, neutrons, électrons : Z, A et la masse de l’atome.",label:"Numéro atomique Z",unit:function(v){return "Z = "+(1+Math.round(v/100*17));}},
+ atome:{t:"Chapitre 4 — L’atome et ses constituants",d:"Protons, neutrons, électrons : Z, A et la masse de l’atome.",label:"Numéro atomique Z",unit:function(v){return "Z = "+(1+Math.round(v/100*17));}},
  stabilite:{t:"Chapitre 5 — Vers une entité plus stable",d:"Règle du duet et de l’octet : perdre ou gagner des électrons pour devenir un ion stable.",label:"Électrons de valence",unit:function(v){return (1+Math.round(v/100*7))+" e⁻";}},
  mouvement:{t:"Chapitre 6 — Étude du mouvement",d:"Chronophotographie et vecteur vitesse tangent à la trajectoire.",label:"Vitesse",unit:function(v){return Math.round(v/2)+" m/s";}},
- actions:{t:"Chapitre 5 — Actions mécaniques",d:"Bilan des forces sur une caisse : se compensent-elles ?",label:"Valeur de la force",unit:function(v){return Math.round(v/2)+" N";}},
- inertie:{t:"L’inertie",d:"Palet sur glace : avec ou sans frottements, que fait la vitesse ?",label:"Frottements",unit:function(v){return v<5?"nuls":v+" %";}},
- mole:{t:"La quantité de matière (la mole)",d:"Peser pour compter : n = m / M.",label:"Masse pesée",unit:function(v){return Math.round(v*0.9)+" g";}},
- transformation:{t:"Transformation chimique",d:"Tableau d’avancement : les quantités de matière évoluent, les atomes sont conservés.",label:"Avancement",unit:function(v){return v+" %";}}
+ actions:{t:"Chapitre 7 — Actions mécaniques",d:"Bilan des forces sur une caisse : se compensent-elles ?",label:"Valeur de la force",unit:function(v){return Math.round(v/2)+" N";}},
+ inertie:{t:"Chapitre 8 — L’inertie",d:"Palet sur glace : avec ou sans frottements, que fait la vitesse ?",label:"Frottements",unit:function(v){return v<5?"nuls":v+" %";}},
+ mole:{t:"Chapitre 9 — La quantité de matière (la mole)",d:"Peser pour compter : n = m / M.",label:"Masse pesée",unit:function(v){return Math.round(v*0.9)+" g";}},
+ transformation:{t:"Chapitre 10 — Transformation chimique",d:"Tableau d’avancement : les quantités de matière évoluent, les atomes sont conservés.",label:"Avancement",unit:function(v){return v+" %";}}
 };
 var animKey="son", animT=0, animRunning=false;
 function animParam(){ return +document.getElementById("anim-slider").value; }
