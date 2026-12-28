@@ -946,18 +946,42 @@ show((location.hash || "#accueil").replace("#", "") || "accueil");
     <a id="pdf-download" href="#" download style="color:#06202a;background:#5fd4dc;padding:9px 14px;border-radius:10px;font-weight:700;text-decoration:none">Télécharger</a>
     <button id="pdf-close" style="padding:9px 14px;border:0;border-radius:10px;background:#fff;font-weight:700;cursor:pointer">Fermer ✕</button>
   </div>
-  <iframe id="pdf-frame" title="Lecture du PDF" style="flex:1;width:100%;border:0;border-radius:12px;background:#fff"></iframe>
+  <div id="pdf-pages" style="flex:1;overflow:auto;border-radius:12px;background:#334155;padding:14px;text-align:center"><p id="pdf-loading" style="color:#fff">Chargement du PDF…</p></div>
 </div>
 <script>
 (function(){
- var box=document.getElementById("pdf-viewer"),frame=document.getElementById("pdf-frame");
- function close(){box.hidden=true;box.style.display="none";frame.src="about:blank";document.body.style.overflow="";}
+ var box=document.getElementById("pdf-viewer"),pages=document.getElementById("pdf-pages");
+ function close(){box.hidden=true;box.style.display="none";pages.innerHTML="";document.body.style.overflow="";}
+ async function openPdf(url){
+  pages.innerHTML='<p style="color:#fff">Chargement du PDF…</p>';
+  try{
+   if(!window.pdfjsLib){
+    await new Promise(function(res,rej){var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+   }
+   var pdf=await pdfjsLib.getDocument(url).promise;
+   pages.innerHTML="";
+   var width=Math.min(pages.clientWidth-28,900);
+   for(var i=1;i<=pdf.numPages;i++){
+    var page=await pdf.getPage(i);
+    var vp=page.getViewport({scale:1});
+    var scale=width/vp.width;
+    var canvas=document.createElement("canvas");
+    canvas.width=vp.width*scale*1.5;canvas.height=vp.height*scale*1.5;
+    canvas.style.cssText="width:"+width+"px;max-width:100%;height:auto;background:#fff;border-radius:6px;margin:0 auto 14px;display:block;box-shadow:0 4px 18px rgba(0,0,0,.4)";
+    pages.appendChild(canvas);
+    await page.render({canvasContext:canvas.getContext("2d"),viewport:page.getViewport({scale:scale*1.5})}).promise;
+   }
+  }catch(err){
+   pages.innerHTML='<p style="color:#fff">Impossible d\'afficher le PDF ici. <a href="'+url+'" target="_blank" rel="noopener" style="color:#5fd4dc">Ouvrir le PDF dans un nouvel onglet</a></p>';
+  }
+ }
  document.addEventListener("click",function(e){
   var b=e.target.closest("[data-pdf]"); if(!b) return;
   document.getElementById("pdf-title").textContent=b.getAttribute("data-title")||"Document";
   document.getElementById("pdf-download").href=b.getAttribute("data-pdf");
-  frame.src=b.getAttribute("data-pdf");
   box.hidden=false;box.style.display="flex";document.body.style.overflow="hidden";
+  openPdf(b.getAttribute("data-pdf"));
  });
  document.getElementById("pdf-close").addEventListener("click",close);
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close();});
