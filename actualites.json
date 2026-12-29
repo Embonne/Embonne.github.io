@@ -1,6 +1,132 @@
 {
-  "mis_a_jour": "2026-12-28T06:05:53.773430+00:00",
+  "mis_a_jour": "2026-12-29T06:33:47.944032+00:00",
   "articles": [
+    {
+      "titre": "Un garçon garde pendant trois ans dans sa chambre un silex ramassé sur une plage anglaise : le conservateur d'un musée a su tout de suite qui l'avait taillé",
+      "lien": "https://www.futura-sciences.com/sciences/actualites/archeologie-garcon-garde-pendant-trois-ans-chambre-silex-ramasse-plage-anglaise-conservateur-musee-su-tout-suite-avait-taille-prf21-140282/#xtor%3DRSS-8",
+      "date": "2026-12-29T06:01:10+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "APOD: 2026 December 29 – The Rings and Moons of Uranus",
+      "lien": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
+      "date": "2026-12-29T05:05:00+00:00",
+      "source": "NASA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Counting Down to 2027: Three",
+      "lien": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/",
+      "date": "2026-12-29T05:00:00+00:00",
+      "source": "NASA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+      "lien": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+      "date": "2026-12-28T20:58:44+00:00",
+      "source": "NASA",
+      "domaine": "Physique"
+    },
+    {
+      "titre": "Après 20 ans d’observations de Hubble, les astronomes découvrent ce que cache cette étrange planète naine en forme d’œuf aux confins du Système solaire",
+      "lien": "https://www.futura-sciences.com/sciences/actualites/astronomie-apres-20-ans-observations-hubble-astronomes-decouvrent-ce-cache-cette-etrange-planete-naine-forme-oeuf-confins-systeme-solaire-140553/#xtor%3DRSS-8",
+      "date": "2026-12-28T20:08:45+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Physique"
+    },
+    {
+      "titre": "Une historienne se plonge dans des livres de cuisine du Moyen Âge : elle y retrouve des gestes et des préparations qui rappellent les recettes de nos grands-mères",
+      "lien": "https://www.futura-sciences.com/sciences/actualites/moyen-age-historienne-plonge-livres-cuisine-moyen-age-elle-y-retrouve-gestes-preparations-rappellent-recettes-nos-grands-meres-140560/#xtor%3DRSS-8",
+      "date": "2026-12-28T19:07:25+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Alzheimer : les variants génétiques courants pèsent plus qu'estimé, révèle une étude sur 2,8 millions de personnes",
+      "lien": "https://www.futura-sciences.com/sante/actualites/maladie-alzheimer-alzheimer-variants-genetiques-courants-pesent-plus-questime-revele-etude-28-millions-personnes-k8p9-140468/#xtor%3DRSS-8",
+      "date": "2026-12-28T17:00:00+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Google vient de brider son intelligence artificielle et la raison a de quoi inquiéter tous ceux qui utilisent Internet",
+      "lien": "https://www.futura-sciences.com/tech/actualites/cybersecurite-google-vient-brider-son-intelligence-artificielle-raison-inquieter-tous-ceux-utilisent-internet-140558/#xtor%3DRSS-8",
+      "date": "2026-12-28T16:23:04+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Informatique"
+    },
+    {
+      "titre": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
+      "lien": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
+      "date": "2026-12-28T15:25:51+00:00",
+      "source": "NASA",
+      "domaine": "Informatique"
+    },
+    {
+      "titre": "Webb Telescope Brings Hidden Stars to Light",
+      "lien": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
+      "date": "2026-12-28T15:13:01+00:00",
+      "source": "NASA",
+      "domaine": "Physique"
+    },
+    {
+      "titre": "Météo du Nouvel An : les dernières prévisions pour le 31 décembre et le 1er janvier risquent de contrarier les projets de nombreux Français",
+      "lien": "https://www.futura-sciences.com/planete/actualites/meteo-meteo-nouvel-an-dernieres-previsions-31-decembre-1er-janvier-risquent-contrarier-projets-nombreux-francais-140557/#xtor%3DRSS-8",
+      "date": "2026-12-28T15:03:46+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Quiz - Prendre de « bonnes résolutions », une tradition vieille de 4000 ans",
+      "lien": "https://theconversation.com/quiz-prendre-de-bonnes-resolutions-une-tradition-vieille-de-4000-ans-299649",
+      "date": "2026-12-28T13:49:53+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Cuba : Washington pourrait chercher à épuiser la négociation avant une intervention militaire",
+      "lien": "https://theconversation.com/cuba-washington-pourrait-chercher-a-epuiser-la-negociation-avant-une-intervention-militaire-299646",
+      "date": "2026-12-28T12:56:56+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Pourquoi les États-Unis ont-ils attaqué Cuba, et que pourrait-il se passer ensuite ?",
+      "lien": "https://theconversation.com/pourquoi-les-etats-unis-ont-ils-attaque-cuba-et-que-pourrait-il-se-passer-ensuite-299645",
+      "date": "2026-12-28T12:48:57+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Pourquoi nous consultons les chatbots comme les Grecs consultaient l’oracle de Delphes",
+      "lien": "https://theconversation.com/pourquoi-nous-consultons-les-chatbots-comme-les-grecs-consultaient-loracle-de-delphes-298942",
+      "date": "2026-12-28T12:32:59+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Ebola en RDC : comment la maladie est-elle perçue, à qui les habitants font-ils confiance ? Une enquête de terrain apporte des réponses",
+      "lien": "https://theconversation.com/ebola-en-rdc-comment-la-maladie-est-elle-percue-a-qui-les-habitants-font-ils-confiance-une-enquete-de-terrain-apporte-des-reponses-299491",
+      "date": "2026-12-28T12:32:29+00:00",
+      "source": "The Conversation",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Trois idées du philosophe Paul Virilio sur la vitesse, le pouvoir et les technologies éclairent la course à l’IA",
+      "lien": "https://theconversation.com/trois-idees-du-philosophe-paul-virilio-sur-la-vitesse-le-pouvoir-et-les-technologies-eclairent-la-course-a-lia-299031",
+      "date": "2026-12-28T12:31:46+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Six radar satellites join Italy’s IRIDE",
+      "lien": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
+      "date": "2026-12-28T12:30:00+00:00",
+      "source": "ESA",
+      "domaine": "Physique"
+    },
     {
       "titre": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
       "lien": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
@@ -9,207 +135,81 @@
       "domaine": "Sciences"
     },
     {
-      "titre": "Counting Down to 2027: Four",
-      "lien": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four/",
-      "date": "2026-12-28T05:01:00+00:00",
-      "source": "NASA",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Vaccin sur mesure, tumeur qui disparaît sans chirurgie… Les progrès réalisés en 2026 pourraient marquer un tournant dans notre manière de combattre le cancer",
-      "lien": "https://www.futura-sciences.com/sante/actualites/cancer-vaccin-mesure-tumeur-disparait-chirurgie-progres-realises-2026-pourraient-marquer-tournant-notre-maniere-combattre-cancer-140332/#xtor%3DRSS-8",
-      "date": "2026-12-28T04:30:00+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "La peur peut nous faire accepter des décisions politiques que nous aurions refusées en temps normal : voici pourquoi",
-      "lien": "https://www.futura-sciences.com/sante/actualites/psychologie-peur-peut-nous-faire-accepter-decisions-politiques-nous-aurions-refusees-temps-normal-voici-140007/#xtor%3DRSS-8",
-      "date": "2026-12-27T20:00:00+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Rétrospective 2026 : les robots humanoïdes ont fait des progrès spectaculaires, mais le véritable saut reste à venir",
-      "lien": "https://www.futura-sciences.com/tech/actualites/robot-retrospective-2026-robots-humanoides-ont-fait-progres-spectaculaires-mais-veritable-saut-reste-venir-140095/#xtor%3DRSS-8",
-      "date": "2026-12-27T19:01:35+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Informatique"
-    },
-    {
-      "titre": "Dans la Silicon Valley, les sorcières s'invitent dans la course à l'intelligence artificielle",
-      "lien": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-silicon-valley-sorcieres-invitent-course-intelligence-artificielle-140548/#xtor%3DRSS-8",
-      "date": "2026-12-27T18:00:00+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Informatique"
-    },
-    {
-      "titre": "Le décollage d'Artemis II a creusé un « trou » de 5 000 km dans la haute atmosphère : de quoi perturber le GPS",
-      "lien": "https://www.futura-sciences.com/sciences/actualites/artemis-iii-decollage-artemis-ii-creuse-trou-5-000-km-haute-atmosphere-perturber-gps-k8p9-140453/#xtor%3DRSS-8",
-      "date": "2026-12-27T17:00:00+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Rétrospective 2026 : l'IA monte en puissance, mais l'année 2027 pourrait tout changer",
-      "lien": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-retrospective-2026-ia-monte-puissance-mais-annee-2027-pourrait-tout-changer-140142/#xtor%3DRSS-8",
-      "date": "2026-12-27T14:01:35+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Informatique"
-    },
-    {
-      "titre": "L’Unesco lance un inventaire génétique inédit de la biodiversité marine",
-      "lien": "https://www.sciencesetavenir.fr/nature-environnement/l-unesco-lance-un-inventaire-inedit-de-la-biodiversite-marine-grace-a-l-adn-environnemental_196953?xtor=RSS-15",
-      "date": "2026-12-27T13:00:00+00:00",
-      "source": "Sciences et Avenir",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Pendant que le monde regarde l’Ukraine et l’Iran, ces trois conflits frontaliers pourraient éclater en 2027",
-      "lien": "https://theconversation.com/pendant-que-le-monde-regarde-lukraine-et-liran-ces-trois-conflits-frontaliers-pourraient-eclater-en-2027-299634",
-      "date": "2026-12-27T09:35:33+00:00",
-      "source": "The Conversation",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Une femme enterrée en France il y a 23 000 ans portait de l’ADN sibérien, signe de contacts à longue distance pendant la période glaciaire",
-      "lien": "https://theconversation.com/une-femme-enterree-en-france-il-y-a-23-000-ans-portait-de-ladn-siberien-signe-de-contacts-a-longue-distance-pendant-la-periode-glaciaire-299633",
-      "date": "2026-12-27T09:25:22+00:00",
-      "source": "The Conversation",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Sommeil : quand l'IA cherche à déceler les signes annonciateurs de maladies",
-      "lien": "https://www.sciencesetavenir.fr/sante/quand-les-ia-lisent-l-avenir-dans-notre-sommeil_196958?xtor=RSS-16",
-      "date": "2026-12-27T09:00:00+00:00",
-      "source": "Sciences et Avenir",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Fertilité féminine : peut-on ralentir l’horloge biologique ?",
-      "lien": "https://www.pourlascience.fr/sd/biologie/fertilite-feminine-peut-on-ralentir-l-horloge-biologique-29944.php",
-      "date": "2026-12-27T06:43:02+00:00",
-      "source": "Pour la Science",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "APOD: 2026 December 27: Geminid Meteors over the Mangyu Waterfall",
-      "lien": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
-      "date": "2026-12-27T05:05:00+00:00",
-      "source": "NASA",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Le mystère de « La Nuit étoilée » enfin éclairé par les astronomes ?",
-      "lien": "https://www.sciencesetavenir.fr/espace/et-si-van-gogh-avait-peint-une-aube-etoilee_196968?xtor=RSS-9",
-      "date": "2026-12-26T17:00:00+00:00",
-      "source": "Sciences et Avenir",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Forêts du bassin du Congo : comment leur éviter le sort que les incendies ont réservé à l’Amazonie",
-      "lien": "https://theconversation.com/forets-du-bassin-du-congo-comment-leur-eviter-le-sort-que-les-incendies-ont-reserve-a-lamazonie-298792",
-      "date": "2026-12-26T14:58:55+00:00",
-      "source": "The Conversation",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Coraux : certaines espèces peuvent évoluer rapidement face au réchauffement de l’océan, mais pas toutes",
-      "lien": "https://theconversation.com/coraux-certaines-especes-peuvent-evoluer-rapidement-face-au-rechauffement-de-locean-mais-pas-toutes-298789",
-      "date": "2026-12-26T14:57:21+00:00",
-      "source": "The Conversation",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Journalisme et défiance : comment la presse locale peut regagner la confiance des communautés noires aux États-Unis",
-      "lien": "https://theconversation.com/journalisme-et-defiance-comment-la-presse-locale-peut-regagner-la-confiance-des-communautes-noires-aux-etats-unis-297663",
-      "date": "2026-12-26T14:56:23+00:00",
-      "source": "The Conversation",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "La châtaigne est-elle vraiment bonne pour la santé ?",
-      "lien": "https://www.sciencesetavenir.fr/nutrition/chataigne-les-pieges-a-eviter-avant-de-la-mettre-dans-votre-assiette_196961?xtor=RSS-28",
-      "date": "2026-12-26T13:00:00+00:00",
-      "source": "Sciences et Avenir",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "À partir de combien d’habitants les ressources de la Terre deviennent-elles insuffisantes ?",
-      "lien": "https://www.sciencesetavenir.fr/nature-environnement/a-partir-de-combien-d-habitants-les-ressources-de-la-terre-deviennent-elles-insuffisantes_196303?xtor=RSS-15",
-      "date": "2026-12-26T09:00:00+00:00",
-      "source": "Sciences et Avenir",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Que contient vraiment l’« arôme vanille » ?",
-      "lien": "https://www.pourlascience.fr/sr/science-gastronomie/que-contient-vraiment-l-arome-vanille-29913.php",
-      "date": "2026-12-26T06:42:02+00:00",
-      "source": "Pour la Science",
-      "domaine": "Chimie"
-    },
-    {
-      "titre": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
-      "lien": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
-      "date": "2026-12-26T05:05:00+00:00",
-      "source": "NASA",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Le cerveau s’éteint-il lorsqu’on ne pense à rien ?",
-      "lien": "https://www.sciencesetavenir.fr/fondamental/le-cerveau-s-eteint-il-lorsqu-on-ne-pense-a-rien_197108?xtor=RSS-10",
-      "date": "2026-12-25T13:00:00+00:00",
-      "source": "Sciences et Avenir",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Les vaisseaux sanguins du cerveau ne font pas que l’alimenter : ils influent sur le câblage des neurones",
-      "lien": "https://www.pourlascience.fr/sd/neurosciences/les-vaisseaux-sanguins-du-cerveau-ne-font-pas-que-l-alimenter-ils-influent-sur-le-cablage-des-neurones-29837.php",
-      "date": "2026-12-25T06:59:02+00:00",
-      "source": "Pour la Science",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
-      "lien": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
-      "date": "2026-12-25T05:05:00+00:00",
-      "source": "NASA",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Des matériaux plus légers, mais des émissions de CO₂ qui augmentent : le paradoxe au cœur du transport routier et aérien",
-      "lien": "https://theconversation.com/des-materiaux-plus-legers-mais-des-emissions-de-co-qui-augmentent-le-paradoxe-au-coeur-du-transport-routier-et-aerien-295094",
-      "date": "2026-12-24T15:05:31+00:00",
-      "source": "The Conversation",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-      "lien": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
-      "date": "2026-12-24T10:00:00+00:00",
-      "source": "NASA",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Watch live: Italy expands IRIDE constellation",
-      "lien": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/watch-live-italy-expands-iride-constellation",
-      "date": "2026-12-23T15:15:00+00:00",
-      "source": "ESA",
-      "domaine": "Physique"
-    },
-    {
       "titre": "Hera’s asteroids spotlit in sunlight",
       "lien": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
       "date": "2026-12-23T13:56:16+00:00",
       "source": "ESA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Extended Hera mission will go to unknown asteroid",
+      "lien": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
+      "date": "2026-12-22T09:59:14+00:00",
+      "source": "ESA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Artemis solar wing controller tested in Europe",
+      "lien": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
+      "date": "2026-12-22T08:58:32+00:00",
+      "source": "ESA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "New brain for Galileo",
+      "lien": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/new-brain-for-galileo",
+      "date": "2026-12-21T15:12:00+00:00",
+      "source": "ESA",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Hera asteroid mission versus boulders: what next?",
+      "lien": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next",
+      "date": "2026-12-21T13:58:23+00:00",
+      "source": "ESA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Le CEA et Adele Hydrogen s'associent pour préparer la prochaine génération de stacks et d'électrodes destinés à l'électrolyse AEM",
+      "lien": "https://www.cea.fr/Pages/actualites/energies/partenariat-CEA-Adele-Hydrogen.aspx",
+      "date": "2026-12-17T11:00:00+00:00",
+      "source": "CEA",
+      "domaine": "Chimie"
+    },
+    {
+      "titre": "La chaire de cyberdéfense des systèmes navals renouvelée : un nouveau partenaire, un nouveau titulaire et une nouvelle feuille de route",
+      "lien": "https://www.cea.fr/Pages/actualites/defense/chaire-cyberdéfense-systèmes-navals.aspx",
+      "date": "2026-12-14T16:00:00+00:00",
+      "source": "CEA",
+      "domaine": "Informatique"
+    },
+    {
+      "titre": "Fusion nucléaire : le tokamak WEST du CEA établit un nouveau record mondial",
+      "lien": "https://www.cea.fr/Pages/actualites/energies/fusion-nucleaire-tokamak-west-etablit-nouveau-record-mondial.aspx",
+      "date": "2026-12-11T11:00:00+00:00",
+      "source": "CEA",
       "domaine": "Physique"
     },
     {
-      "titre": "Les 10 articles que vous avez préférés en 2026",
-      "lien": "https://www.pourlascience.fr/sr/best-of/les-10-articles-que-vous-avez-preferes-en-2026-29908.php",
-      "date": "2026-12-23T06:23:02+00:00",
-      "source": "Pour la Science",
-      "domaine": "Médecine"
+      "titre": "Un éclairage sur les Nobel 2026",
+      "lien": "https://www.cea.fr/Pages/actualites/institutionnel/eclairage-nobel-2026.aspx",
+      "date": "2026-12-10T11:00:00+00:00",
+      "source": "CEA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Préparer le nucléaire de demain",
+      "lien": "https://www.cea.fr/Pages/actualites/energies/preparer-nucleaire-de-demain.aspx",
+      "date": "2026-12-08T11:00:00+00:00",
+      "source": "CEA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Deux chercheurs de la DRF récompensés par l’Académie des sciences",
+      "lien": "https://www.cea.fr/Pages/actualites/institutionnel/deux-chercheurs-DRF-recompenses-Academie-des-sciences.aspx",
+      "date": "2026-11-25T08:00:00+00:00",
+      "source": "CEA",
+      "domaine": "Sciences"
     }
   ]
 }
