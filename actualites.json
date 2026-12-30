@@ -1,10 +1,115 @@
 {
-  "mis_a_jour": "2026-12-29T06:33:47.944032+00:00",
+  "mis_a_jour": "2026-12-30T05:57:48.511784+00:00",
   "articles": [
     {
-      "titre": "Un garçon garde pendant trois ans dans sa chambre un silex ramassé sur une plage anglaise : le conservateur d'un musée a su tout de suite qui l'avait taillé",
-      "lien": "https://www.futura-sciences.com/sciences/actualites/archeologie-garcon-garde-pendant-trois-ans-chambre-silex-ramasse-plage-anglaise-conservateur-musee-su-tout-suite-avait-taille-prf21-140282/#xtor%3DRSS-8",
-      "date": "2026-12-29T06:01:10+00:00",
+      "titre": "APOD: 2026 December 30 – Geminids Above the Road to a New Year",
+      "lien": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
+      "date": "2026-12-30T05:05:00+00:00",
+      "source": "NASA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Counting Down to 2027: Two",
+      "lien": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two/",
+      "date": "2026-12-30T05:00:00+00:00",
+      "source": "NASA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "NASA Awards Program Analysis, Support Services Contract",
+      "lien": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+      "date": "2026-12-29T21:05:59+00:00",
+      "source": "NASA",
+      "domaine": "Physique"
+    },
+    {
+      "titre": "L’histoire secrète de ces îles perdues au milieu de l’océan que Donald Trump refuse d’abandonner et qui cachent un lourd héritage de la guerre froide",
+      "lien": "https://www.futura-sciences.com/sciences/actualites/histoire-histoire-secrete-ces-iles-perdues-milieu-ocean-donald-trump-refuse-abandonner-cachent-lourd-heritage-guerre-froide-140583/#xtor%3DRSS-8",
+      "date": "2026-12-29T19:03:59+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "On pensait que la retraite isolait les seniors : une étude sur 7 434 personnes suivies près de 20 ans le dément",
+      "lien": "https://www.futura-sciences.com/sante/actualites/psychologie-on-pensait-retraite-isolait-seniors-etude-7-434-personnes-suivies-pres-20-ans-dement-k8p9-140496/#xtor%3DRSS-8",
+      "date": "2026-12-29T17:00:00+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Des chercheurs du MIT ont fabriqué des barres protéinées avec des ingrédients issus de déchets plastiques !",
+      "lien": "https://www.futura-sciences.com/sciences/actualites/chimie-chercheurs-mit-ont-fabrique-barres-proteinees-ingredients-issus-dechets-plastiques-140563/#xtor%3DRSS-8",
+      "date": "2026-12-29T16:07:18+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Notre cerveau ne mesure pas le temps avec une seule horloge interne, mais grâce à l’activité collective de milliers de neurones",
+      "lien": "https://theconversation.com/notre-cerveau-ne-mesure-pas-le-temps-avec-une-seule-horloge-interne-mais-grace-a-lactivite-collective-de-milliers-de-neurones-298810",
+      "date": "2026-12-29T15:24:10+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Ventes d’œufs, de rouge à lèvres, de caleçons : ces indicateurs loufoques qui décrivent l’état du monde",
+      "lien": "https://theconversation.com/ventes-doeufs-de-rouge-a-levres-de-calecons-ces-indicateurs-loufoques-qui-decrivent-letat-du-monde-290355",
+      "date": "2026-12-29T15:23:23+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Dramatic, Colorful Scene in Orion A",
+      "lien": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
+      "date": "2026-12-29T15:23:02+00:00",
+      "source": "NASA",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Poutine pourrait-il frapper un pays de l’OTAN d’ici à 2030 ?",
+      "lien": "https://theconversation.com/poutine-pourrait-il-frapper-un-pays-de-lotan-dici-a-2030-299458",
+      "date": "2026-12-29T15:22:47+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "L’ONU prépare une convention historique pour une fiscalité mondiale plus juste",
+      "lien": "https://theconversation.com/lonu-prepare-une-convention-historique-pour-une-fiscalite-mondiale-plus-juste-298177",
+      "date": "2026-12-29T15:22:20+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Pourquoi est-il si difficile de prévoir le futur des océans ?",
+      "lien": "https://theconversation.com/pourquoi-est-il-si-difficile-de-prevoir-le-futur-des-oceans-294827",
+      "date": "2026-12-29T15:21:34+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Chagall et le cirque : derrière les couleurs vives, une histoire de deuil et d'exil",
+      "lien": "https://theconversation.com/chagall-et-le-cirque-derriere-les-couleurs-vives-une-histoire-de-deuil-et-dexil-298918",
+      "date": "2026-12-29T15:19:31+00:00",
+      "source": "The Conversation",
+      "domaine": "Sciences"
+    },
+    {
+      "titre": "Des géologues retrouvent les traces d’une chaîne de montagnes plus grande que l'Himalaya et reconstituent ce qui pourrait être la plus imposante de l’histoire de la Terre",
+      "lien": "https://www.futura-sciences.com/planete/actualites/geologie-geologues-retrouvent-traces-chaine-montagnes-plus-grande-himalaya-reconstituent-ce-pourrait-etre-plus-imposante-histoire-terre-140575/#xtor%3DRSS-8",
+      "date": "2026-12-29T15:08:01+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Médecine"
+    },
+    {
+      "titre": "Il y a 12 900 ans, tout serait parti d’un volcan : une réaction en chaîne aurait bouleversé l’Atlantique et plongé l’Europe dans 12 siècles de froid !",
+      "lien": "https://www.futura-sciences.com/planete/actualites/amoc-il-y-12-900-ans-tout-serait-parti-volcan-reaction-chaine-aurait-bouleverse-atlantique-plonge-europe-12-siecles-froid-140573/#xtor%3DRSS-8",
+      "date": "2026-12-29T14:05:28+00:00",
+      "source": "Futura Sciences",
+      "domaine": "Chimie"
+    },
+    {
+      "titre": "Avec ce chauffage de stationnement VEVOR, votre smartphone devient un thermostat",
+      "lien": "https://www.futura-sciences.com/conso/bons-plans/guides-chauffage-ventilation-ce-chauffage-stationnement-vevor-votre-smartphone-devient-thermostat-12236/#xtor%3DRSS-8",
+      "date": "2026-12-29T13:00:00+00:00",
       "source": "Futura Sciences",
       "domaine": "Sciences"
     },
@@ -23,116 +128,11 @@
       "domaine": "Sciences"
     },
     {
-      "titre": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
-      "lien": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
-      "date": "2026-12-28T20:58:44+00:00",
-      "source": "NASA",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Après 20 ans d’observations de Hubble, les astronomes découvrent ce que cache cette étrange planète naine en forme d’œuf aux confins du Système solaire",
-      "lien": "https://www.futura-sciences.com/sciences/actualites/astronomie-apres-20-ans-observations-hubble-astronomes-decouvrent-ce-cache-cette-etrange-planete-naine-forme-oeuf-confins-systeme-solaire-140553/#xtor%3DRSS-8",
-      "date": "2026-12-28T20:08:45+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Une historienne se plonge dans des livres de cuisine du Moyen Âge : elle y retrouve des gestes et des préparations qui rappellent les recettes de nos grands-mères",
-      "lien": "https://www.futura-sciences.com/sciences/actualites/moyen-age-historienne-plonge-livres-cuisine-moyen-age-elle-y-retrouve-gestes-preparations-rappellent-recettes-nos-grands-meres-140560/#xtor%3DRSS-8",
-      "date": "2026-12-28T19:07:25+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Alzheimer : les variants génétiques courants pèsent plus qu'estimé, révèle une étude sur 2,8 millions de personnes",
-      "lien": "https://www.futura-sciences.com/sante/actualites/maladie-alzheimer-alzheimer-variants-genetiques-courants-pesent-plus-questime-revele-etude-28-millions-personnes-k8p9-140468/#xtor%3DRSS-8",
-      "date": "2026-12-28T17:00:00+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Google vient de brider son intelligence artificielle et la raison a de quoi inquiéter tous ceux qui utilisent Internet",
-      "lien": "https://www.futura-sciences.com/tech/actualites/cybersecurite-google-vient-brider-son-intelligence-artificielle-raison-inquieter-tous-ceux-utilisent-internet-140558/#xtor%3DRSS-8",
-      "date": "2026-12-28T16:23:04+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Informatique"
-    },
-    {
-      "titre": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
-      "lien": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
-      "date": "2026-12-28T15:25:51+00:00",
-      "source": "NASA",
-      "domaine": "Informatique"
-    },
-    {
-      "titre": "Webb Telescope Brings Hidden Stars to Light",
-      "lien": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
-      "date": "2026-12-28T15:13:01+00:00",
-      "source": "NASA",
-      "domaine": "Physique"
-    },
-    {
-      "titre": "Météo du Nouvel An : les dernières prévisions pour le 31 décembre et le 1er janvier risquent de contrarier les projets de nombreux Français",
-      "lien": "https://www.futura-sciences.com/planete/actualites/meteo-meteo-nouvel-an-dernieres-previsions-31-decembre-1er-janvier-risquent-contrarier-projets-nombreux-francais-140557/#xtor%3DRSS-8",
-      "date": "2026-12-28T15:03:46+00:00",
-      "source": "Futura Sciences",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Quiz - Prendre de « bonnes résolutions », une tradition vieille de 4000 ans",
-      "lien": "https://theconversation.com/quiz-prendre-de-bonnes-resolutions-une-tradition-vieille-de-4000-ans-299649",
-      "date": "2026-12-28T13:49:53+00:00",
-      "source": "The Conversation",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Cuba : Washington pourrait chercher à épuiser la négociation avant une intervention militaire",
-      "lien": "https://theconversation.com/cuba-washington-pourrait-chercher-a-epuiser-la-negociation-avant-une-intervention-militaire-299646",
-      "date": "2026-12-28T12:56:56+00:00",
-      "source": "The Conversation",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Pourquoi les États-Unis ont-ils attaqué Cuba, et que pourrait-il se passer ensuite ?",
-      "lien": "https://theconversation.com/pourquoi-les-etats-unis-ont-ils-attaque-cuba-et-que-pourrait-il-se-passer-ensuite-299645",
-      "date": "2026-12-28T12:48:57+00:00",
-      "source": "The Conversation",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Pourquoi nous consultons les chatbots comme les Grecs consultaient l’oracle de Delphes",
-      "lien": "https://theconversation.com/pourquoi-nous-consultons-les-chatbots-comme-les-grecs-consultaient-loracle-de-delphes-298942",
-      "date": "2026-12-28T12:32:59+00:00",
-      "source": "The Conversation",
-      "domaine": "Sciences"
-    },
-    {
-      "titre": "Ebola en RDC : comment la maladie est-elle perçue, à qui les habitants font-ils confiance ? Une enquête de terrain apporte des réponses",
-      "lien": "https://theconversation.com/ebola-en-rdc-comment-la-maladie-est-elle-percue-a-qui-les-habitants-font-ils-confiance-une-enquete-de-terrain-apporte-des-reponses-299491",
-      "date": "2026-12-28T12:32:29+00:00",
-      "source": "The Conversation",
-      "domaine": "Médecine"
-    },
-    {
-      "titre": "Trois idées du philosophe Paul Virilio sur la vitesse, le pouvoir et les technologies éclairent la course à l’IA",
-      "lien": "https://theconversation.com/trois-idees-du-philosophe-paul-virilio-sur-la-vitesse-le-pouvoir-et-les-technologies-eclairent-la-course-a-lia-299031",
-      "date": "2026-12-28T12:31:46+00:00",
-      "source": "The Conversation",
-      "domaine": "Sciences"
-    },
-    {
       "titre": "Six radar satellites join Italy’s IRIDE",
       "lien": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
       "date": "2026-12-28T12:30:00+00:00",
       "source": "ESA",
       "domaine": "Physique"
-    },
-    {
-      "titre": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
-      "lien": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
-      "date": "2026-12-28T05:05:00+00:00",
-      "source": "NASA",
-      "domaine": "Sciences"
     },
     {
       "titre": "Hera’s asteroids spotlit in sunlight",
